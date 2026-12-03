@@ -124,9 +124,7 @@ def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', 
 <link rel="icon" href="{kok}assets/img/genel/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{kok}manifest.webmanifest">
 <link rel="apple-touch-icon" href="{kok}assets/img/pwa/apple-touch-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{kok}assets/fonts/fontlar.css">
 <link rel="stylesheet" href="{kok}assets/css/site.css">
 {ek_head}
 </head>
