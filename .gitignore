@@ -5,9 +5,18 @@ kurulum/
 hafiza/
 
 # Kontrol ciktilari (ekran goruntuleri) depoya girmez; tasarim/ icindeki
-# uret_turlar.py, kirik_link_kontrol.py ve ESKI-SITE-ENVANTERI.md DEPOYA GIRER
-# (ikinci bilgisayar ve Codex ayni uretici ile calissin diye).
+# betikler (uret_turlar.py, build_static.py, kirik_link_kontrol.py ...) ve kaynak/ DEPOYA GIRER.
 tasarim/_kontrol/
+
+# Ic calisma notlari GitHub'a gitmez (03.12.2026); yalniz bu bilgisayarda durur, yedegi ayrica alinir
+CLAUDE.md
+AGENTS.md
+BASLA-BENI-OKU.md
+CALISMA-GUNLUGU.md
+.claude/
+Fastur - Konusan Rehber Video Brief.docx
+Fastur Web Ekibi.code-workspace
+tasarim/*.md
 
 # Gizli bilgi
 .env
