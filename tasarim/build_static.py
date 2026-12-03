@@ -313,6 +313,11 @@ a.g{background:none;border:2px solid #12385a;color:#12385a}
     if(hedef!==null && hedef!==undefined) location.replace(base+hedef);
   };
   document.head.appendChild(s);
+  /* Ziyaret ölçümü (03.12.2026): bu sayfa site.js kullanmaz; kimlik için ozet.js, sonra olcum.js ayrıca yüklenir. Onaysız Google'a istek gitmez. */
+  window.FT_OLCUM_KOK=base;
+  var o=document.createElement('script'); o.src=base+'assets/js/ozet.js';
+  o.onload=function(){ var g=document.createElement('script'); g.src=base+'assets/js/olcum.js?v=551d7296'; document.body.appendChild(g); };
+  document.head.appendChild(o);
 })();
 </script></body></html>
 '''

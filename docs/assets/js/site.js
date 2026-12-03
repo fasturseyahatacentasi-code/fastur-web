@@ -221,6 +221,7 @@
     tf.querySelector('[data-wa-gonder]').addEventListener('click', function () {
       if (!tf.reportValidity()) return;
       window.open(wa(metin(alanlar())), '_blank', 'noopener');
+      if (window.FT_OLCUM) window.FT_OLCUM.olay('whatsapp_tikla', { konum: 'talep_formu' });   /* mesaj metni gönderilmez */
       goster('ok', 'WhatsApp açıldı. Mesajı göndermeniz yeterli; ekibimiz size dönüş yapacaktır.');
     });
     tf.addEventListener('submit', function (ev) {
@@ -237,7 +238,8 @@
       istek
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j && (j.ok === true || j.success === true || j.success === 'true')) { goster('ok', 'Talebiniz alındı. En kısa sürede size dönüş yapacağız. Teşekkür ederiz.'); tf.reset(); }
+          if (j && (j.ok === true || j.success === true || j.success === 'true')) { if (window.FT_OLCUM) window.FT_OLCUM.olay('generate_lead', { tur_adi: String(d.tur).slice(0, 100) });   /* yalnız seçilen tur adı; ad/telefon/e-posta/not GİTMEZ */
+            goster('ok', 'Talebiniz alındı. En kısa sürede size dönüş yapacağız. Teşekkür ederiz.'); tf.reset(); }
           else throw new Error('gonderilemedi');
         })
         .catch(function () {
@@ -285,4 +287,10 @@
 (function () {
   var m = (location.search.match(/[?&]mevsim=(kis|ilkbahar|yaz|sonbahar)(?![a-z])/) || [])[1]; if (!m) return;
   var s = document.createElement('script'); s.src = (document.body.getAttribute('data-kok') || './') + 'assets/js/mevsim.js?v=beaf6e88'; s.setAttribute('data-mevsim', m); document.body.appendChild(s);
+})();
+
+/* Ziyaret ölçümü (Hilal Hanım 03.12.2026): tek dosya assets/js/olcum.js; kimlik veri.js > site.olcumKimligi. Onay olmadan Google'a istek gitmez.
+   olcum.js değişince aşağıdaki ?v= değeri güncellenir (md5 ilk 8 hane). */
+(function () {
+  var s = document.createElement('script'); s.src = (document.body.getAttribute('data-kok') || './') + 'assets/js/olcum.js?v=551d7296'; document.body.appendChild(s);
 })();
