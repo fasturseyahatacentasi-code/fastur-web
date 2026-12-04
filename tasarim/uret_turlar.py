@@ -100,7 +100,7 @@ def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', 
     S = V['site']
     alan = S['alanAdi'].rstrip('/') + '/'
     can = alan + yol_canonical
-    og = alan + (og_gorsel or 'assets/img/genel/slider1.jpg')
+    og = alan + (og_gorsel or 'assets/img/genel/fastur-paylasim.jpg')
     tam_baslik = baslik if baslik.endswith('Fas Tur') else f'{baslik} | Fas Tur'
     return f'''<!doctype html>
 <html lang="tr">
