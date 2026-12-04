@@ -1082,3 +1082,12 @@ a.yz-afis:hover{transform:translateY(-6px);box-shadow:0 38px 80px rgba(0,0,0,.6)
 /* 23.11.2026 Hilal Hanım: "Hill ve Aşçı Oğuz" başlığı diğer menü düğmeleriyle aynı renkte (Rotalar gibi altın), yazı büyük harf değil */
 .hud-yz-btn{background:rgba(255,217,138,.1);border:1px solid rgba(255,217,138,.55);color:var(--altin);border-radius:8px;padding:9px 15px;font:700 13.5px/1 var(--govde,inherit);letter-spacing:.02em;text-transform:none;transition:.2s}
 .hud-yz-btn:hover,.hud-yz:focus-within .hud-yz-btn{background:var(--altin);color:#1a1000;border-color:var(--altin)}
+
+/* ---------- Tıklayınca yüklenen YouTube (Hilal Hanım 04.12.2026): oynat a basılmadan YouTube/Google a istek gitmez. build_static.py > yz_video, site.js > yz-oynat ---------- */
+.yz-oynat{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;padding:0;border:0;background:#05081a;cursor:pointer;color:#fff;font:inherit}
+.yz-oynat picture,.yz-oynat img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.yz-oynat-ikon{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(5,8,26,.72);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+.yz-oynat-ikon::after{content:"";position:absolute;left:27px;top:20px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.yz-oynat:hover .yz-oynat-ikon,.yz-oynat:focus-visible .yz-oynat-ikon{transform:scale(1.08);background:#c4302b}
+.yz-oynat:focus-visible{outline:3px solid var(--altin,#ffd98a);outline-offset:-3px}
+.yz-oynat-not{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));font-size:12px;opacity:.9}

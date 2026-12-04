@@ -343,11 +343,17 @@ def yz_afis(k, kk, etiket_h='b'):
             f'<span class="yz-afis-alt"><{etiket_h} class="yz-afis-ad">{ut.e(k["ad"])}</{etiket_h}><span class="yz-afis-slogan">{ut.e(k.get("alt", ""))}</span>{yakinda}</span>')
 
 
-def yz_video(v):
+def yz_video(v, kk):
+    """Tıklayınca yüklenen YouTube (Hilal Hanım 04.12.2026): ziyaretçi "oynat"a basmadan YouTube/Google'a istek gitmez.
+    Kapak yerel dosyadan: assets/img/karakter/kapak-<youtubeId>.webp/.jpg (yoksa düz koyu zemin). Oynatma site.js > yz-oynat."""
     vid = ut.e(v.get('youtubeId', ''))
     bas = ut.e(v.get('baslik', ''))
-    return (f'<figure class="yz-video"><div class="yz-oran"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{bas}" loading="lazy" '
-            f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+    kapak = ''
+    if os.path.exists(os.path.join(D, 'assets', 'img', 'karakter', f'kapak-{v.get("youtubeId", "")}.jpg')):
+        g = f'{kk}assets/img/karakter/kapak-{vid}'
+        kapak = f'<picture><source type="image/webp" srcset="{g}.webp"><img src="{g}.jpg" alt="" width="540" height="960" loading="lazy"></picture>'
+    return (f'<figure class="yz-video"><div class="yz-oran"><button type="button" class="yz-oynat" data-yt="{vid}" data-baslik="{bas}" aria-label="{bas} — videoyu oynat">'
+            f'{kapak}<span class="yz-oynat-ikon" aria-hidden="true"></span><span class="yz-oynat-not">Oynatınca YouTube’dan yüklenir</span></button></div>'
             f'<figcaption>{bas}</figcaption></figure>')
 
 
@@ -389,13 +395,13 @@ def yz_seri(k, kk):
     return h
 
 
-def yz_fragman(f):
+def yz_fragman(f, kk='../'):
     """yzFilm.fragman {baslik, aciklama, youtubeId, tarih(YYYY-AA-GG), sure(PT22S)} — youtubeId boşsa hiçbir şey basmaz (Hilal Hanım 28.11.2026)."""
     if not (f and f.get('youtubeId')):
         return '', ''
     vid = f['youtubeId']
     html = (f'<section class="yz-fragman"><h2>{ut.e(f.get("baslik", "Fragman"))}</h2>'
-            f'<p>{ut.e(f.get("aciklama", ""))}</p>{yz_video(f)}</section>')
+            f'<p>{ut.e(f.get("aciklama", ""))}</p>{yz_video(f, kk)}</section>')
     ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": f.get('baslik', ''),
           "description": f.get('aciklama', ''), "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
           "uploadDate": f.get('tarih', ''), "duration": f.get('sure', ''), "inLanguage": "tr",
@@ -413,7 +419,7 @@ if YZ.get('karakterler'):
     for k in YZ['karakterler']:
         vids = k.get('videolar') or []
         if vids:
-            alt_icerik = '<div class="yz-videolar">' + ''.join(yz_video(v) for v in vids) + '</div>'
+            alt_icerik = '<div class="yz-videolar">' + ''.join(yz_video(v, '../../') for v in vids) + '</div>'
         else:
             alt_icerik = '' if k.get('seriSayfada') else '<p class="yz-bos-p">İlk bölümler hazırlanıyor. Yayınlandıkça burada izleyebileceksiniz.</p>'
         portal = f'<div class="yz-portal"><span class="yz-halka" aria-hidden="true">{YZ_HALKA}</span>' if (k.get('bolumler') or k.get('saat')) else '<div>'

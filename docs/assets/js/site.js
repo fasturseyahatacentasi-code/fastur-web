@@ -294,3 +294,18 @@
 (function () {
   var s = document.createElement('script'); s.src = (document.body.getAttribute('data-kok') || './') + 'assets/js/olcum.js?v=551d7296'; document.body.appendChild(s);
 })();
+
+/* Tıklayınca yüklenen YouTube (Hilal Hanım 04.12.2026): düğmeye basılınca iframe kurulur; öncesinde YouTube a istek gitmez. */
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('.yz-oynat[data-yt]') : null;
+  if (!b) return;
+  var id = b.getAttribute('data-yt');
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1';
+  f.title = b.getAttribute('data-baslik') || 'Video';
+  f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  b.replaceWith(f);
+});
