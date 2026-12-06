@@ -96,6 +96,117 @@ HARITA_ZEMIN = ('<script defer src="{k}assets/img/harita/harita-veri.js"></scrip
                 '<script defer src="{k}assets/js/harita.js"></script>' + chr(10))
 
 
+# ---------------------------------------------------------------- ham HTML (06.12.2026, satış iyileştirmesi 1)
+# Botlar ve JS'siz okuyucular da görsün diye JS'in çizdiği bölümler üretimde ham HTML'e yazılır.
+# Görünüm aynıdır; sayfa açılınca site.js / takvim.js aynısını yeniden çizer (kalkışı geçen tur tarayıcıda düşer).
+AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+
+def yaklasan_satirlar(V, kok):
+    """site.js 'yaklaşan turlar' ile aynı: güncel turlar, kalkışa göre, en çok 8."""
+    liste = sorted([t for t in V['turlar'] if aktif_mi(t)], key=lambda t: t.get('baslangic') or '')[:8]
+    h = []
+    for t in liste:
+        if t.get('baslangic'):
+            y, m, d = t['baslangic'].split('-')
+            ttar = f'{int(d)}<small>{AYLAR[int(m) - 1]} {y}</small>'
+        else:
+            ttar = f'<span aria-hidden="true">↻</span><small>{e(t.get("tekrar") or "Tarih için sorun")}</small>'
+        alt = (f'{t["gun"]} gün · ' if t.get('gun') else '') + e(t.get('guzergah') or '')
+        h.append(f'<div class="takvim-satir"><div class="takvim-tarih">{ttar}</div>'
+                 f'<a class="takvim-ad" href="{kok}tur/{e(t["slug"])}/">{e(t["ad"])}<small>{alt}</small></a>'
+                 f'<a class="btn btn-ana btn-kucuk" href="{kok}talep/?tur={e(t["slug"])}">Talep</a></div>')
+    return ''.join(h)
+
+
+def ana_sayfa_yaklasan(V):
+    """docs/index.html içindeki <!--yaklasan--> … <!--/yaklasan--> arasını günceller (build_static işaretleri koyar)."""
+    p = os.path.join(KOK, 'index.html')
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding='utf-8').read()
+    m = re.search(r'<!--yaklasan-->(.*?)<!--/yaklasan-->', s, re.S)
+    if not m:
+        return
+    rows = yaklasan_satirlar(V, '')
+    blok = m.group(1)
+    blok = re.sub(r'<div class="takvim[^"]*" data-yaklasan>.*?</div>(?=\s*<div class="yakinda)',
+                  lambda _: f'<div class="takvim{"" if rows else " gizli"}" data-yaklasan>{rows}</div>', blok, count=1, flags=re.S)
+    blok = re.sub(r'<div class="yakinda[^"]*" data-yakinda>', f'<div class="yakinda{" gizli" if rows else ""}" data-yakinda>', blok, count=1)
+    yeni = s[:m.start(1)] + blok + s[m.end(1):]
+    if yeni != s:
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(yeni)
+
+
+TAKVIM_DURUM = {'musait': ('Müsait', 'tk-musait'), 'kapali': ('Satışa kapandı', 'tk-kapali'), 'sorunuz': ('Sorunuz', 'tk-sorunuz')}
+GUN_NO = [('cumartesi', 5), ('carsamba', 2), ('çarşamba', 2), ('persembe', 3), ('perşembe', 3), ('pazartesi', 0), ('sali', 1), ('salı', 1), ('cuma', 4), ('pazar', 6)]   # Python: pazartesi=0
+
+
+def takvim_govde(V, kok):
+    """takvim.js ile aynı satırlar (filtresiz)."""
+    bugun = datetime.date.fromisoformat(BUGUN)
+    satirlar = []
+    for t in V['turlar']:
+        if not t.get('aktif'):
+            continue
+        d = t.get('takvimDurum') if t.get('takvimDurum') in TAKVIM_DURUM else 'sorunuz'
+        td = t.get('takvimTarihDurum') or {}
+        def ekle(g, b):
+            satirlar.append((g, b, t, td.get(g) if td.get(g) in TAKVIM_DURUM else d))
+        if t.get('baslangic'):
+            if t['baslangic'] >= BUGUN:
+                ekle(t['baslangic'], t.get('bitis') or '')
+            continue
+        if t.get('tekrar') and re.search('hafta', t['tekrar'], re.I):
+            low = t['tekrar'].replace('I', 'ı').replace('İ', 'i').lower()
+            gn = next((n for a, n in GUN_NO if a in low), None)
+            if gn is None:
+                continue
+            x = bugun + datetime.timedelta(days=(gn - bugun.weekday()) % 7)
+            for n in range(12):
+                y = x + datetime.timedelta(days=7 * n)
+                ekle(y.isoformat(), (y + datetime.timedelta(days=max(0, int(t.get('gun') or 1) - 1))).isoformat())
+    satirlar.sort(key=lambda r: (r[0], r[2]['ad']))
+    if not satirlar:
+        return '<tr><td colspan="8" class="tk-bos">Yeni dönem tarihleri yakında. Güncel kalkışlar için bize WhatsApp\'tan ya da telefonla ulaşın.</td></tr>'
+
+    def tr_(s):
+        y, m, g = s.split('-'); return f'{int(g)} {AYLAR[int(m) - 1]} {y}'
+
+    def sure(g):
+        g = int(g or 0); return (f'{g - 1} Gece ' if g > 1 else '') + f'{g} Gün' if g else '—'
+    h, ay = [], ''
+    for g, b, t, du in satirlar:
+        if g[:7] != ay:
+            ay = g[:7]; h.append(f'<tr class="tk-ay"><th colspan="8" scope="rowgroup">{AYLAR[int(g[5:7]) - 1]} {g[:4]}</th></tr>')
+        fy = None if t.get('fiyatOnceki') else en_dusuk_fiyat(t)
+        ham = None if t.get('fiyatOnceki') else en_dusuk_ham(t)
+        tl = f' data-tl="{ham[0]}|{e(ham[1])}"' if ham and ham[0] else ''
+        u = f'{kok}tur/{e(t["slug"])}/'
+        h.append(f'<tr class="tk-satir"><td class="tk-gorsel"><a href="{u}" tabindex="-1" aria-hidden="true"><img src="{kok}{e(t.get("gorsel") or "")}" alt="" loading="lazy" width="96" height="64"></a></td>'
+                 f'<td data-e="Gidiş">{tr_(g)}</td><td data-e="Dönüş">{tr_(b) if b else "—"}</td>'
+                 f'<td data-e="Tur" class="tk-ad"><a href="{u}">{e(t["ad"])}</a></td><td data-e="Süre">{sure(t.get("gun"))}</td>'
+                 f'<td data-e="Fiyat" class="tk-fiyat"{tl}>{(e(fy) + "<small>&#39;dan</small>") if fy else "Sorunuz"}</td>'
+                 f'<td data-e="Durum"><span class="tk-durum {TAKVIM_DURUM[du][1]}">{TAKVIM_DURUM[du][0]}</span></td>'
+                 f'<td class="tk-git"><a class="btn btn-hat btn-kucuk" href="{u}">Tur detayı</a></td></tr>')
+    return ''.join(h)
+
+
+def alt_bilgi_ham(V, kok):
+    """site.js alt bilgiyi sayfa açılınca çizer; bu sade sürüm yalnız ham HTML'de durur (iletişim + TÜRSAB)."""
+    S = V['site']
+    ts = S.get('tursab') if S.get('tursab') and S.get('tursab') != '[?]' else ''
+    satir = [f'<a class="ab-satir" href="tel:{e(S["telefon"])}"><b>Telefon</b><span>{e(S["telefonGoster"])}</span></a>',
+             f'<a class="ab-satir" href="https://wa.me/{e(S["whatsapp"])}" target="_blank" rel="noopener"><b>WhatsApp</b><span>{e(S["telefonGoster"])}</span></a>']
+    if S.get('whatsapp2'):
+        satir.append(f'<a class="ab-satir" href="https://wa.me/{e(S["whatsapp2"])}" target="_blank" rel="noopener"><b>WhatsApp</b><span>{e(S["telefon2Goster"])}</span></a>')
+    satir.append(f'<a class="ab-satir" href="mailto:{e(S["eposta"])}"><b>E-posta</b><span>{e(S["eposta"])}</span></a>')
+    return (f'<footer class="alt-bilgi"><div class="wrap"><div class="izgara"><div><p>Fas Tur Seyahat Acentesi · {e(S["adres"])}</p></div>'
+            f'<div><h4>Yardıma mı ihtiyacınız var?</h4>{"".join(satir)}<div style="padding:3px 0">{e(S.get("calisma") or "")}</div></div></div>'
+            f'<div class="alt-son">{("<span>A Grubu TÜRSAB belgeli seyahat acentası · Belge No " + e(ts) + "</span>") if ts else ""}<span>© Fas Tur</span></div></div></footer>')
+
+
 def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', noindex=False, og_gorsel=None, ek_script=''):
     S = V['site']
     alan = S['alanAdi'].rstrip('/') + '/'
@@ -135,7 +246,7 @@ def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', 
 <main id="icerik">
 {govde}
 </main>
-<div id="alt"></div>
+<div id="alt">{alt_bilgi_ham(V, kok)}</div>
 <script src="{kok}assets/js/ozet.js"></script>
 {ek_script}{'' if 'assets/js/harita.js' in ek_script else HARITA_ZEMIN.format(k=kok)}<script src="{kok}assets/js/site.js"></script><script defer src="{kok}assets/js/kur.js"></script>
 <script src="{kok}assets/js/zemin.js"></script>
@@ -537,7 +648,7 @@ def main():
     alan = S['alanAdi'].rstrip('/') + '/'
     # Tur takvimi (Hilal Hanım 13.11.2026): tablo takvim.js ile ozet.js'ten çizilir
     yaz('tur-takvimi/index.html', kabuk(V, 'Tur Takvimi', 'Fas Tur tur takvimi: tüm kalkışlar tarih sırasıyla; gidiş, dönüş, süre, fiyat ve durum.', '../', 'tur-takvimi/',
-        sayfa_ust('Tur Takvimi', 'Tüm kalkışlar tarih sırasıyla. Bir tura tıklayın, programı inceleyin; yer durumu için bize ulaşın.', [('Tur takvimi', None)], '../', 'hero-fas.jpg') + TAKVIM_HTML,
+        sayfa_ust('Tur Takvimi', 'Tüm kalkışlar tarih sırasıyla. Bir tura tıklayın, programı inceleyin; yer durumu için bize ulaşın.', [('Tur takvimi', None)], '../', 'hero-fas.jpg') + TAKVIM_HTML.replace('<tr><td colspan="7" class="tk-bos">Takvim yükleniyor…</td></tr>', takvim_govde(V, '../')),
         sayfa='takvim', ek_script='<script defer src="../assets/js/takvim.js"></script>\n'))
     adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + [f'tur/{t["slug"]}/' for t in V['turlar']] \
         + V.get('sabitSayfalar', []) + [f'haberler/{h["slug"]}/' for h in V.get('haberler', [])]
@@ -547,6 +658,7 @@ def main():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
         + ''.join(f'  <url><loc>{e(alan + a)}</loc></url>\n' for a in adresler) + '</urlset>\n'
     yaz('sitemap.xml', xml)
+    ana_sayfa_yaklasan(V)   # 06.12.2026: ana sayfadaki yaklaşan turlar ham HTML'de
     surum_damgala()
 
     print(f'Tamam: {len(V["turlar"])} tur sayfası, {len(V["kategoriler"])} kategori sayfası, turlar/ listesi, sitemap.xml ({len(adresler)} adres).')

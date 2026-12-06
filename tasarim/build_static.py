@@ -135,9 +135,9 @@ home=f'''<section class="kahraman" id="yola-cikis"{durak()}><div class="harita" 
 </a></div></section>
 <section class="bolum kum"><div class="wrap">
 <div class="bolum-baslik"><div><span class="etiket">Yaklaşan tarihler</span><h2>Yaklaşan <em>Turlar</em></h2><p>Yerinizi şimdiden ayırtmak için talebinizi bırakın.</p></div><a class="btn btn-hat btn-kucuk" href="turlar/">Tüm turlar</a></div>
-<div class="takvim gizli" data-yaklasan></div>
+<!--yaklasan--><div class="takvim gizli" data-yaklasan></div>
 <div class="yakinda" data-yakinda><span class="etiket">Yeni dönem</span><h3>Yeni dönem tarihleri <em>yakında</em></h3><p>Güncel tarih, fiyat ve kontenjan bilgisi için ekibimize ulaşın; ilgilendiğiniz rotayı yazın, size dönüş yapalım. Önceki dönem programlarını incelemek için Turlar sayfasına göz atabilirsiniz.</p>
-<div class="dugmeler"><a class="btn btn-ana" href="talep/">Talep Bırakın</a><a class="btn btn-wa" data-wa href="https://wa.me/{site['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-hat" href="turlar/">Önceki dönem programları</a></div></div>
+<div class="dugmeler"><a class="btn btn-ana" href="talep/">Talep Bırakın</a><a class="btn btn-wa" data-wa href="https://wa.me/{site['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-hat" href="turlar/">Önceki dönem programları</a></div></div><!--/yaklasan-->
 </div></section>
 {umre_bolum}
 <section class="bolum kum" id="rota-sesleri" data-tema="mor"{durak(G+'hero-asya.jpg',G+'bolge-asya.jpg')}><div class="wrap">
@@ -179,7 +179,7 @@ hk=hk.split('<h2>Kurumsal Bilgiler</h2>')[0]
 hk=hk.replace('<h2>Değerlerimiz</h2>','<h2>Değerlerimiz</h2><ul><li><strong>Müşteri odaklılık:</strong> Her adımda misafir memnuniyetini ön planda tutarız.</li><li><strong>Şeffaflık:</strong> Rezervasyon ve ücretlendirmede tam şeffaflık sağlarız.</li><li><strong>Kalite:</strong> Seçtiğimiz ortaklar ve hizmetlerle yüksek kaliteyi gözetiriz.</li><li><strong>Güven:</strong> Veri güvenliği ve seyahat emniyeti önceliğimizdir.</li><li><strong>Yenilikçilik:</strong> Sürekli gelişimle sektöre değer katan çözümler üretiriz.</li></ul>')
 hk=hk.replace('<h3>Güvenilir ve İnovatif Ortak</h3>','<h2>Vizyonumuz</h2><h3>Güvenilir ve İnovatif Ortak</h3>').replace('<h3>Kişiye Özel Deneyimler</h3>','<h2>Misyonumuz</h2><h3>Kişiye Özel Deneyimler</h3>')
 kurumsal=f'''<h2>Kurumsal bilgiler</h2>
-<ul><li><strong>Şirket unvanı:</strong> {site['unvanTam']}</li><li><strong>Adres:</strong> {site['adres']}</li><li><strong>Telefon:</strong> <a href="tel:{site['telefon']}">{site['telefonGoster']}</a>{(' · <a href="https://wa.me/'+site['whatsapp2']+'?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp: '+site['telefon2Goster']+'</a>') if site.get('whatsapp2') else ''}</li><li><strong>E-posta:</strong> <a href="mailto:{site['eposta']}">{site['eposta']}</a></li><li><strong>Vergi dairesi / no:</strong> Güngören Vergi Dairesi · 6400301337</li><li data-tursab><strong>TÜRSAB belge no:</strong> <span data-tursab-no>[?]</span></li></ul>
+<ul><li><strong>Şirket unvanı:</strong> {site['unvanTam']}</li><li><strong>Adres:</strong> {site['adres']}</li><li><strong>Telefon:</strong> <a href="tel:{site['telefon']}">{site['telefonGoster']}</a>{(' · <a href="https://wa.me/'+site['whatsapp2']+'?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp: '+site['telefon2Goster']+'</a>') if site.get('whatsapp2') else ''}</li><li><strong>E-posta:</strong> <a href="mailto:{site['eposta']}">{site['eposta']}</a></li><li><strong>Vergi dairesi / no:</strong> Güngören Vergi Dairesi · 6400301337</li><li data-tursab><strong>TÜRSAB belge no:</strong> <span data-tursab-no>{html.escape(site.get('tursab') or '[?]')}</span></li></ul>
 <!-- TÜRSAB belge no: firmadan alınacak, veri.js > site.tursab alanına yazılacak; "[?]" iken sitede gizli kalır (site.js). -->
 <p><a class="btn btn-ana" href="../talep/">Bilgi / Rezervasyon Talebi</a></p>'''
 yaz('hakkimizda/index.html',ut.kabuk(V,'Hakkımızda','Fas Tur, 2016\'dan beri butik hizmet anlayışıyla tur düzenliyor. Vizyonumuz, misyonumuz ve değerlerimiz.','../','hakkimizda/',
