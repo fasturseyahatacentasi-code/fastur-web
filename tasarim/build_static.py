@@ -100,6 +100,30 @@ umre_bolum=(f'''<section class="bolum" id="umre" data-tema="altin"{durak(G+'bolg
 {konus('umre','karakter-ifade-3.png','50% 18%')}
 <div class="izgara g3" style="margin-top:26px">{umre_k}</div>
 </div></section>''' if UMRE else '')   # Umre bölümü (gizliyken boş)
+# 06.12.2026 TASLAK (Hilal Hanım onayı bekliyor): Fas önde, yaklaşan turlar yukarıda, "size özel tur" kutusu.
+# Fas kartları veri.js'ten: fas kategorisinde, satışı açık her tur adının en yakın kalkışı; fiyat notu turun ilk fiyat notundan.
+def fas_one_kartlar():
+    sec = {}
+    for t in sorted([t for t in tours if t['kategori'] == 'fas' and ut.aktif_mi(t) and t.get('takvimDurum') != 'kapali'], key=lambda t: t.get('baslangic') or ''):
+        sec.setdefault(t['ad'], t)
+    h = []
+    for t in list(sec.values())[:3]:
+        k = ut.tur_karti(t, 'Fas', '')
+        n = next(iter((t.get('fiyatlar') or {}).get('notlar') or []), '')
+        n = n.lstrip('* ').split(';')[0].replace('Fiyatlar ', '').strip()
+        if n: n = n[0].upper() + n[1:]
+        if n and ut.en_dusuk_fiyat(t):
+            k = k.replace('<div class="alt">', f'<p class="kart-not">* {html.escape(n)}</p><div class="alt">', 1)
+        h.append(k)
+    return ''.join(h)
+FAS_ONE = f'''<section class="bolum fas-one" id="fas"><div class="wrap">
+<div class="bolum-baslik"><div><span class="etiket">Öne çıkan rota · 2016'dan beri</span><h2>Fas <em>Turları</em></h2><p>Kazablanka'dan Marakeş'e, Fes'ten Şafşavan'a. Türk vatandaşlarına vizesiz, Türkçe rehberli Fas turları.</p></div><a class="btn btn-hat btn-kucuk" href="turlar/fas/">Tüm Fas turları</a></div>
+<div class="izgara g3">{fas_one_kartlar()}</div>
+</div></section>'''
+OZEL_TUR = f'''<section class="bolum"><div class="wrap">
+<div class="yakinda ozel-tur"><span class="etiket">Size özel tur</span><h3>Tarihi siz seçin, <em>rotayı birlikte çizelim</em></h3><p>Aileniz, arkadaşlarınız ya da kurumunuz için; Fas'ta ya da dilediğiniz ülkede, istediğiniz tarihte ve sürede butik bir tur planlıyoruz. Kişi sayısını, tarihi ve gitmek istediğiniz yerleri yazmanız yeterli; programı ve fiyatı size özel hazırlayalım.</p>
+<div class="dugmeler"><a class="btn btn-ana" href="talep/">Size özel tur isteyin</a><a class="btn btn-wa" href="https://wa.me/{site['whatsapp']}?text=Merhaba%2C%20size%20%C3%B6zel%20tur%20planlamak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a></div></div>
+</div></section>'''
 home=f'''<section class="kahraman" id="yola-cikis"{durak()}><div class="harita" data-harita aria-label="Fas turu rotası haritası"><canvas aria-hidden="true"></canvas><div class="etiketler"></div></div><div class="slaytlar" aria-hidden="true">
 <!-- İLERİDE VİDEO: karakter konuşan Flow/Codex videosu gelince .rehber-hero içindeki görselin yerine bir video etiketi konur (dosya: assets/video/rehber-hero.mp4, sessiz başlar, poster = karakter-tam-boy.png). Arka plan videosu için: assets/video/hero.mp4. -->
 <div class="slayt" style="background-image:url(assets/img/genel/hero-fas.jpg)"></div><div class="slayt" style="background-image:url(assets/img/genel/hero-asya.jpg)"></div><div class="slayt" style="background-image:url(assets/img/genel/hero-avrupa.jpg)"></div><div class="slayt" style="background-image:url(assets/img/genel/hero-rusya.jpg)"></div></div>
@@ -116,6 +140,14 @@ home=f'''<section class="kahraman" id="yola-cikis"{durak()}><div class="harita" 
 <div class="rehber-hero"><div class="balon ust"><small data-rehber-ad>Yol arkadaşınız</small><p data-hikaye="harita">{html.escape(hikaye[1]['cumle'])}</p><div class="rota-sec" data-rota-sec role="group" aria-label="Haritada rota seçin" hidden></div></div>
 <div class="sahne-kisi"><img src="{IMG}karakter-tam-boy.png" alt="Fas Tur yol arkadaşı" width="560" height="1632" fetchpriority="high"><i class="golge" aria-hidden="true"></i></div></div></div>
 <span class="kaydir">Kaydır · yola çık</span></section>
+{FAS_ONE}
+<section class="bolum kum"><div class="wrap">
+<div class="bolum-baslik"><div><span class="etiket">Yaklaşan tarihler</span><h2>Yaklaşan <em>Turlar</em></h2><p>Yerinizi şimdiden ayırtmak için talebinizi bırakın.</p></div><a class="btn btn-hat btn-kucuk" href="turlar/">Tüm turlar</a></div>
+<!--yaklasan--><div class="takvim gizli" data-yaklasan></div>
+<div class="yakinda" data-yakinda><span class="etiket">Yeni dönem</span><h3>Yeni dönem tarihleri <em>yakında</em></h3><p>Güncel tarih, fiyat ve kontenjan bilgisi için ekibimize ulaşın; ilgilendiğiniz rotayı yazın, size dönüş yapalım. Önceki dönem programlarını incelemek için Turlar sayfasına göz atabilirsiniz.</p>
+<div class="dugmeler"><a class="btn btn-ana" href="talep/">Talep Bırakın</a><a class="btn btn-wa" data-wa href="https://wa.me/{site['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-hat" href="turlar/">Önceki dönem programları</a></div></div><!--/yaklasan-->
+</div></section>
+{OZEL_TUR}
 <section class="bolum koyu-bolum" id="yorunge"{durak()}><canvas class="harita-zemin" data-harita-zemin aria-hidden="true"></canvas><div class="wrap">
 <div class="bolum-baslik"><div><span class="etiket" data-bolum="yorunge">Bölüm 2 · Rotanı seç</span><h2>Hangi <em>Rotaya</em> Gidiyoruz?</h2></div></div>
 <div class="yorunge-duzen"><div><div class="sistem" aria-label="Destinasyonlar">
@@ -133,12 +165,6 @@ home=f'''<section class="kahraman" id="yola-cikis"{durak()}><div class="harita" 
 <span class="tb-kolaj" aria-hidden="true"><i style="background-image:url(assets/img/turlar/buyuk-fas-safsavan.jpg)"></i><i style="background-image:url(assets/img/turlar/misir-nil.jpg)"></i><i style="background-image:url(assets/img/turlar/urdun-petra.jpg)"></i><i style="background-image:url(assets/img/turlar/japonya-fuji.jpg)"></i><i style="background-image:url(assets/img/turlar/bosna-mostar.jpg)"></i><i style="background-image:url(assets/img/turlar/rusya-lapland-kuzey-isiklari.jpg)"></i></span>
 <span class="tb-ic"><span class="tb-etiket">KALKIŞLAR · TARİHLER · FİYATLAR</span><b class="tb-baslik">TUR TAKVİMİ</b><span class="tb-dugme">Tüm turlar için tıklayın <span aria-hidden="true">→</span></span></span>
 </a></div></section>
-<section class="bolum kum"><div class="wrap">
-<div class="bolum-baslik"><div><span class="etiket">Yaklaşan tarihler</span><h2>Yaklaşan <em>Turlar</em></h2><p>Yerinizi şimdiden ayırtmak için talebinizi bırakın.</p></div><a class="btn btn-hat btn-kucuk" href="turlar/">Tüm turlar</a></div>
-<!--yaklasan--><div class="takvim gizli" data-yaklasan></div>
-<div class="yakinda" data-yakinda><span class="etiket">Yeni dönem</span><h3>Yeni dönem tarihleri <em>yakında</em></h3><p>Güncel tarih, fiyat ve kontenjan bilgisi için ekibimize ulaşın; ilgilendiğiniz rotayı yazın, size dönüş yapalım. Önceki dönem programlarını incelemek için Turlar sayfasına göz atabilirsiniz.</p>
-<div class="dugmeler"><a class="btn btn-ana" href="talep/">Talep Bırakın</a><a class="btn btn-wa" data-wa href="https://wa.me/{site['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-hat" href="turlar/">Önceki dönem programları</a></div></div><!--/yaklasan-->
-</div></section>
 {umre_bolum}
 <section class="bolum kum" id="rota-sesleri" data-tema="mor"{durak(G+'hero-asya.jpg',G+'bolge-asya.jpg')}><div class="wrap">
 <div class="bolum-baslik"><div><span class="etiket" data-bolum="muzik">Bölüm 4 · Rota sesleri</span><h2>Yolculuk <em>Müzikleri</em></h2><p>Her rotanın bir ruh hâli var. Dinlemek için bir parçaya dokunun; ses yalnız siz başlatınca çalar.</p></div></div>
