@@ -107,9 +107,10 @@
     if (liste.length) yk.innerHTML = liste.map(function (t) {
       var d = (t.baslangic || '').split('-');
       var ttar = t.baslangic ? Number(d[2]) + '<small>' + AY[Number(d[1]) - 1] + ' ' + d[0] + '</small>' : '<span aria-hidden="true">↻</span><small>' + esc(t.tekrar || 'Tarih için sorun') + '</small>';   /* tekrar: düzenli kalkış */
+      var td = t.takvimTarihDurum || {}, du = (t.baslangic && td[t.baslangic]) || t.takvimDurum;   /* 06.12.2026: satışa kapanan tarih kalkışa kadar listede, Talep yerine etiket */
       return '<div class="takvim-satir"><div class="takvim-tarih">' + ttar + '</div>' +
         '<a class="takvim-ad" href="' + K + 'tur/' + esc(t.slug) + '/">' + esc(t.ad) + '<small>' + (t.gun ? t.gun + ' gün · ' : '') + esc(t.guzergah || '') + '</small></a>' +
-        '<a class="btn btn-ana btn-kucuk" href="' + K + 'talep/?tur=' + esc(t.slug) + '">Talep</a></div>';
+        (du === 'kapali' ? '<span class="tk-durum tk-kapali">Satışa kapandı</span>' : '<a class="btn btn-ana btn-kucuk" href="' + K + 'talep/?tur=' + esc(t.slug) + '">Talep</a>') + '</div>';
     }).join('');
     else { yk.innerHTML = ''; yk.removeAttribute('data-yaklasan-dolu'); }   /* 06.12.2026: ham HTML'deki satırlar kalkış geçince temizlenir */
     var y = document.querySelector('[data-yakinda]');

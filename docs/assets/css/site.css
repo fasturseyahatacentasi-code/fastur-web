@@ -1092,6 +1092,12 @@ a.yz-afis:hover{transform:translateY(-6px);box-shadow:0 38px 80px rgba(0,0,0,.6)
 .yz-oynat:focus-visible{outline:3px solid var(--altin,#ffd98a);outline-offset:-3px}
 .yz-oynat-not{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));font-size:12px;opacity:.9}
 
-/* 06.12.2026 TASLAK: ana sayfa Fas önde + size özel tur */
+/* 06.12.2026: ana sayfa Fas önde + size özel tur */
 .fas-one .kart-not{font-size:13px;line-height:1.45;color:var(--soluk);margin:6px 0 0}
 .ozel-tur{border-color:rgba(255,154,46,.45)}
+
+/* 06.12.2026: telefonda yatay kayma yok (dönen rota çarkı ekran dışına taşıyordu; clip kaydırma alanı açmaz) */
+main#icerik{overflow-x:clip}
+@media(max-width:420px){.hud-bar{gap:6px}.hud .hud-talep,.hud .hud-rota{padding:8px 10px;font-size:12.5px}}
+@media(max-width:380px){.hud .marka img{height:38px;width:auto}}
+.takvim-satir .tk-durum{justify-self:start}

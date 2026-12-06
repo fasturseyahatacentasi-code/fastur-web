@@ -113,9 +113,13 @@ def yaklasan_satirlar(V, kok):
         else:
             ttar = f'<span aria-hidden="true">↻</span><small>{e(t.get("tekrar") or "Tarih için sorun")}</small>'
         alt = (f'{t["gun"]} gün · ' if t.get('gun') else '') + e(t.get('guzergah') or '')
+        # 06.12.2026 (Hilal Hanım): satışa kapanan tarih kalkışa kadar listede kalır, Talep yerine "Satışa kapandı" yazar
+        kapali = (t.get('takvimTarihDurum') or {}).get(t.get('baslangic') or '', t.get('takvimDurum')) == 'kapali'
+        sag = ('<span class="tk-durum tk-kapali">Satışa kapandı</span>' if kapali
+               else f'<a class="btn btn-ana btn-kucuk" href="{kok}talep/?tur={e(t["slug"])}">Talep</a>')
         h.append(f'<div class="takvim-satir"><div class="takvim-tarih">{ttar}</div>'
                  f'<a class="takvim-ad" href="{kok}tur/{e(t["slug"])}/">{e(t["ad"])}<small>{alt}</small></a>'
-                 f'<a class="btn btn-ana btn-kucuk" href="{kok}talep/?tur={e(t["slug"])}">Talep</a></div>')
+                 f'{sag}</div>')
     return ''.join(h)
 
 
