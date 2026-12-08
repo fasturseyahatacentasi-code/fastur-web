@@ -405,8 +405,8 @@ window.FT = {
       "dahil": ["Indigo Hava Yolları ile İstanbul / Delhi / İstanbul gidiş-dönüş ekonomi sınıfı uçak bileti ve vergileri", "Indigo Hava Yolları ile Chandigarh - Jaipur tek yön ekonomi sınıfı uçak bileti ve vergileri", "6 gece 5* otellerde konaklama", "6 kahvaltı, 1 öğle yemeği ve 5 akşam yemeği", "Amber Kalesi, Fil Köyü, Chand Baori Stepwells, Fatehpur Sikri, Tac Mahal, Agra Kalesi ve Kutup Minaresi giriş ücretleri", "4x4 Jeep'ler ile Amber Kalesi'ne gidiş-dönüş", "Programda adı geçen tüm transferler", "Gezi yerlerine giderken binilecek rikşa ve otorikşa ücretleri", "Türkçe rehberlik hizmeti", "Seyahat sigortası", "Tüm yurt dışı yerel vergiler"],
       "haric": ["Hindistan vizesi ve hizmet bedeli: kişi başı 103 USD konsolosluğa ödenen ücret + (istenirse) 40 USD vize danışmanlık ve randevu alımı hizmet bedeli", "Diğer şehirlerden İstanbul'a iç hat bağlantı uçuşu ücreti", "Dahil olduğu belirtilmeyen öğle yemekleri ve tüm yemeklerde alınan kapalı su ve kapalı içecekler", "Yurt dışı çıkış harcı", "Program dışı talep edilecek turlar", "Otel ekstraları (oda servisleri, telefon vb.), bahşiş", "Programda dahil olduğu açıkça belirtilmemiş her türlü hizmet"],
       "gorsel": "assets/img/turlar/hindistan-tac-mahal.jpg",
-      "aktif": true,
-      "takvimDurum": "musait",
+      "aktif": false,
+      "takvimDurum": "kapali",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
       "eskiAdres": ""
