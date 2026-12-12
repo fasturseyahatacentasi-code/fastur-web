@@ -483,7 +483,24 @@ def galeri_html(t, kok):
     return f'<section class="kutu bolum-ic tur-galeri"><h2>Fotoğraflar</h2><div class="galeri-izgara">{ogeler}</div></section>'
 
 
-def detay_sayfasi(V, t, kats, kok):
+def asil_sayfalar(V):
+    """12.12.2026 (Hilal Hanım onayı, SEO): aynı turun her tarihi ayrı sayfa; programı aynı olan tarihler
+    tek bir 'asıl sayfa'ya canonical ile bağlanır, site haritasında yalnız asıl sayfa olur. Asıl sayfa:
+    sıradaki güncel tarih (yoksa en son tarih). Sayfaların görünüşü değişmez. Döner: {slug: asıl slug}."""
+    gruplar = {}
+    for t in V['turlar']:
+        anahtar = (t['ad'], t.get('gun'), t.get('guzergah'), t['kategori'], json.dumps(t.get('program'), ensure_ascii=False, sort_keys=True))
+        gruplar.setdefault(anahtar, []).append(t)
+    asil = {}
+    for ts in gruplar.values():
+        aktifler = sorted((x for x in ts if aktif_mi(x)), key=lambda x: (x.get('baslangic') or '', x['id']))
+        secilen = aktifler[0] if aktifler else max(ts, key=lambda x: (x.get('baslangic') or '', x['id']))
+        for x in ts:
+            asil[x['slug']] = secilen['slug']
+    return asil
+
+
+def detay_sayfasi(V, t, kats, kok, asil_slug=None):
     S = V['site']
     aktif = aktif_mi(t)
     kat_ad = kats.get(t['kategori'], '')
@@ -557,7 +574,7 @@ def detay_sayfasi(V, t, kats, kok):
 {dh}
 </div>{yan}</div>
 {benzer_html}'''
-    return kabuk(V, f'{t["ad"]}', aciklama, kok, f'tur/{t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'],
+    return kabuk(V, f'{t["ad"]}', aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'],
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
 
 
@@ -626,8 +643,9 @@ def main():
             (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g), sayfa='turlar', noindex=k['slug'] in gizli_kat(V)))
 
     # tur detayları
+    ASIL = asil_sayfalar(V)
     for t in V['turlar']:
-        yaz(f'tur/{t["slug"]}/index.html', detay_sayfasi(V, t, kats, '../../'))
+        yaz(f'tur/{t["slug"]}/index.html', detay_sayfasi(V, t, kats, '../../', ASIL[t['slug']]))
 
     # özet (her sayfa yükler)
     sayac = {}
@@ -655,7 +673,7 @@ def main():
     yaz('tur-takvimi/index.html', kabuk(V, 'Tur Takvimi', 'Fas Tur tur takvimi: tüm kalkışlar tarih sırasıyla; gidiş, dönüş, süre, fiyat ve durum.', '../', 'tur-takvimi/',
         sayfa_ust('Tur Takvimi', 'Tüm kalkışlar tarih sırasıyla. Bir tura tıklayın, programı inceleyin; yer durumu için bize ulaşın.', [('Tur takvimi', None)], '../', 'hero-fas.jpg') + TAKVIM_HTML.replace('<tr><td colspan="7" class="tk-bos">Takvim yükleniyor…</td></tr>', takvim_govde(V, '../')),
         sayfa='takvim', ek_script='<script defer src="../assets/js/takvim.js"></script>\n'))
-    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + [f'tur/{t["slug"]}/' for t in V['turlar']] \
+    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + [f'tur/{s}/' for s in dict.fromkeys(ASIL[t['slug']] for t in V['turlar'])] \
         + V.get('sabitSayfalar', []) + [f'haberler/{h["slug"]}/' for h in V.get('haberler', [])]
     YZF = V.get('yzFilm') or {}
     if YZF.get('yayinda') and YZF.get('indeksle'):   # Hill ve Aşçı Oğuz sayfaları Google'a açık (Hilal Hanım 28.11.2026)
