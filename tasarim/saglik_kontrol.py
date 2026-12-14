@@ -157,7 +157,9 @@ def tur_kontrol():
         gelecek = [t for t in ts if t.get('tekrar') or (t.get('baslangic') and t['baslangic'] >= BUGUN.isoformat())]
         ozet['kalkis'] += len(gelecek)
         acik = [t for t in gelecek if t.get('takvimDurum') == 'musait']
-        if not gelecek:
+        if not gelecek and any(x.get('talepToplaniyor') for x in ts):
+            bulgu('bilgi', 'Talep toplanıyor', f'"{ad}" turunun tarihi yok; sitede "talep toplanıyor" olarak gösteriliyor.', '')
+        elif not gelecek:
             bulgu('uyari', 'Tarihi kalmayan tur', f'"{ad}" turunun ileri tarihli kalkışı yok; sitede tarihsiz görünüyor.', 'Yeni tarih ekleyelim ya da turu kapatalım.')
         elif not acik:
             bulgu('bilgi', 'Satışa açık tarih yok', f'"{ad}": ileri tarihlerin hepsi kapalı/sorunuz.', '')

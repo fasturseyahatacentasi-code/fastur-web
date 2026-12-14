@@ -320,10 +320,12 @@ def tur_karti(t, kat_ad, kok):
         tarih = tarih_tr(t['baslangic']) + (' – ' + tarih_tr(t['bitis']) if t.get('bitis') else '')
     elif t.get('tekrar'):                      # düzenli kalkış (örn. "Her hafta perşembe"): sabit tarih yok
         tarih = t['tekrar']
-    rozet = '<span class="arsiv canli">Güncel</span>' if aktif else '<span class="arsiv">Önceki dönem</span>'
+    rozet = '<span class="arsiv canli">Güncel</span>' if aktif else ('<span class="arsiv canli">Talep toplanıyor</span>' if t.get('talepToplaniyor') else '<span class="arsiv">Önceki dönem</span>')
     if aktif and f and not t.get('fiyatOnceki'):   # fiyatOnceki: tur güncel ama fiyat eski dönemden; kartta gösterilmez
         _tt, _tp = en_dusuk_ham(t)
         fiyat = f'<div class="fiyat" data-tl="{_tt}|{e(_tp)}"><small>kişi başı</small>{e(f)}&#039;dan</div>'
+    elif t.get('talepToplaniyor'):   # 14.12.2026 Hilal Hanım: tarihi olmayan turda talep toplama
+        fiyat = '<div class="fiyat"><small>Yeni dönem için</small>tarih isteği bırakın</div>'
     else:
         fiyat = '<div class="fiyat"><small>Güncel tarih ve fiyat</small>için arayın</div>'
     rota = f'<div class="rota">{e(t["guzergah"])}</div>' if t.get('guzergah') else ''
@@ -407,7 +409,7 @@ def fas_sahne(V, turlar, kok, kat):
         if aktif and f and not t.get('fiyatOnceki'):
             bilgi += f' · <span class="f">{e(f)}&#039;dan</span>'
         elif not aktif:
-            bilgi += ' · <span class="f">önceki dönem</span>'
+            bilgi += ' · <span class="f">' + ('talep toplanıyor' if t.get('talepToplaniyor') else 'önceki dönem') + '</span>'
         rota = f'<small>{e(t["guzergah"])}</small>' if t.get('guzergah') else ''
         satirlar.append(f'<a class="fs-tur" href="{kok}tur/{e(t["slug"])}/"><img src="{kok}{e(t["gorsel"])}" alt="" loading="lazy" width="70" height="52">'
                         f'<span class="fs-ic"><b>{e(t["ad"])}</b><small>{bilgi}</small>{rota}</span></a>')
@@ -509,7 +511,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
         tarih = tarih_tr(t['baslangic']) + (' – ' + tarih_tr(t['bitis']) if t.get('bitis') else '')
     elif t.get('tekrar'):                      # düzenli kalkış (örn. "Her hafta perşembe"): sabit tarih yok
         tarih = t['tekrar']
-    rozetler = ''.join(f'<span class="rozet">{e(x)}</span>' for x in [kat_ad, f'{t["gun"]} gün' if t.get('gun') else '', t.get('vize') or '', 'Güncel' if aktif else 'Önceki dönem programı'] if x)
+    rozetler = ''.join(f'<span class="rozet">{e(x)}</span>' for x in [kat_ad, f'{t["gun"]} gün' if t.get('gun') else '', t.get('vize') or '', 'Güncel' if aktif else ('Talep toplanıyor' if t.get('talepToplaniyor') else 'Önceki dönem programı')] if x)
     ozet = []
     for et, de in [('Son program tarihi' if not aktif else ('Kalkış' if t.get('tekrar') and not t.get('baslangic') else 'Tarih'), tarih), ('Süre', f'{t["gun"]} gün' if t.get('gun') else ''), ('Güzergâh', t.get('guzergah')),
                    ('Otel', t.get('otel')), ('Vize', t.get('vize')), ('Ulaşım', ', '.join(t.get('ulasim') or [])), ('Havayolu', ', '.join(t.get('havayolu') or []))]:
@@ -520,7 +522,11 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
     fiyat_baslik = 'Yetişkin fiyatları' if fiyat_guncel else 'Yetişkin fiyatları (önceki dönem, güncel değildir)'
     fiyat_notlar = ''.join(f'<p style="font-size:14px;color:var(--soluk);margin:.3em 0">{e(n)}</p>' for n in (f.get('notlar') or []))
     fiyatlar = ''
-    if not fiyat_guncel:   # 19.11.2026 Hilal Hanım: önceki dönem turlarında fiyat tablosu gizli
+    if (t.get('talepToplaniyor') and not aktif):   # 14.12.2026 Hilal Hanım: tarihi olmayan turda talep toplanır
+        fiyatlar = ('<section class="kutu bolum-ic talep-topla"><h2>Bu tur için talep topluyoruz</h2><p style="font-size:15px">'
+                    + e(t['talepToplaniyor'] if isinstance(t['talepToplaniyor'], str) else 'Bu programın yeni dönem tarihlerini planlıyoruz. Gitmek istediğiniz tarihi ve kişi sayısını bırakın; tarihler belli olduğunda size haber verelim.')
+                    + f'</p><p><a class="btn btn-ana" href="{kok}talep/?tur={e(t["slug"])}">Tarih isteğimi bırak</a></p></section>')
+    elif not fiyat_guncel:   # 19.11.2026 Hilal Hanım: önceki dönem turlarında fiyat tablosu gizli
         fiyatlar = ('<section class="kutu bolum-ic"><h2>Fiyatlar</h2><p style="font-size:15px;color:var(--soluk)">Bu program önceki döneme aittir. '
                     'Güncel tarih, fiyat ve kontenjan için bize ulaşın; size en uygun seçeneği birlikte planlayalım.</p></section>')
     elif f.get('yetiskin') or f.get('cocuk'):
@@ -544,13 +550,14 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
         benzer_html = ('<section class="bolum kum"><div class="wrap"><h2>Benzer turlar</h2><div class="izgara g3">'
                        + '\n'.join(tur_karti(x, kat_ad, kok) for x in b2[:3]) + '</div></div></section>')
     talep = f'{kok}talep/?tur={e(t["slug"])}'
+    talep_topla = bool((t.get('talepToplaniyor') and not aktif))
     wa_metin = f'Merhaba, "{t["ad"]}" turu hakkında bilgi almak istiyorum.'
     from urllib.parse import quote
     wa = f'https://wa.me/{S["whatsapp"]}?text={quote(wa_metin)}'
     yan = f'''<aside class="yan">
-<div class="kutu"><h3>Bu tur için bilgi alın</h3>
-<p style="font-size:15px;color:var(--soluk)">Güncel tarih, fiyat ve kontenjan için bize ulaşın. Online ödeme yoktur; talebinize size dönüş yapılır.</p>
-<div class="iletisim-dugmeler"><a class="btn btn-ana btn-blok" href="{talep}">Bilgi / Rezervasyon Talebi</a>
+<div class="kutu"><h3>{'Gitmek istediğiniz tarihi yazın' if talep_topla else 'Bu tur için bilgi alın'}</h3>
+<p style="font-size:15px;color:var(--soluk)">{'Yeni dönem tarihlerini birlikte planlayalım. Online ödeme yoktur; talebinize size dönüş yapılır.' if talep_topla else 'Güncel tarih, fiyat ve kontenjan için bize ulaşın. Online ödeme yoktur; talebinize size dönüş yapılır.'}</p>
+<div class="iletisim-dugmeler"><a class="btn btn-ana btn-blok" href="{talep}">{'Tarih isteğimi bırak' if talep_topla else 'Bilgi / Rezervasyon Talebi'}</a>
 <a class="btn btn-wa btn-blok" href="{wa}" target="_blank" rel="noopener">WhatsApp · {e(yerel_tel(S['telefonGoster']))}</a>{tel2_dugme(S, wa_metin)}
 <a class="btn btn-hat btn-blok" href="tel:{e(S['telefon'])}">Ara · {e(yerel_tel(S['telefonGoster']))}</a></div></div>
 <div class="kutu" style="font-size:14px;color:var(--soluk)">Tarih, fiyat ve kontenjan değişebilir. Güncel bilgi için lütfen bizimle iletişime geçin.</div>

@@ -486,6 +486,7 @@ window.FT = {
     {
       "id": 105,
       "slug": "vietnam-kambocya-laos-tayland-turu-105",
+      "talepToplaniyor": true,
       "ad": "Vietnam, Kamboçya, Laos, Tayland Turu",
       "kategori": "vietnam",
       "baslangic": "2026-12-03",
