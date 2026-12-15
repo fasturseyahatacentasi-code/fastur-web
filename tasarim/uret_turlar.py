@@ -21,6 +21,8 @@ NASIL ÇALIŞTIRILIR  (depo klasöründe, terminalde)
 DOKUNMAZ: ana sayfa, hakkımızda, haberler, iletişim, talep formu, hukuki sayfalar (bunlar elle düzenlenen HTML'dir).
 """
 import json, os, re, sys, html, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from basliklar import tur_basligi, kategori_basligi   # arama başlıkları: yıl + gün + şehirler (15.12.2026)
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'docs'))
 BUGUN = datetime.date.today().isoformat()
@@ -581,7 +583,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 {dh}
 </div>{yan}</div>
 {benzer_html}'''
-    return kabuk(V, f'{t["ad"]}', aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'],
+    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'],
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
 
 
@@ -646,7 +648,7 @@ def main():
             g = (f'<div class="wrap"><div class="bos" style="margin:40px 0 64px"><strong>Bu kategoride şu an yayında tur yok.</strong><br>'
                  f'Yeni programlar için bizi arayın ya da <a href="../../talep/">talep formunu</a> doldurun.<br><br><a class="btn btn-hat" href="../">Tüm turlara dön</a></div></div>')
         yaz(f'turlar/{k["slug"]}/index.html', kabuk(
-            V, f'{k["ad"]} Turları', f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.', '../../', f'turlar/{k["slug"]}/',
+            V, kategori_basligi(k['ad'], ts, aktif_mi), f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.', '../../', f'turlar/{k["slug"]}/',
             (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g), sayfa='turlar', noindex=k['slug'] in gizli_kat(V)))
 
     # tur detayları
