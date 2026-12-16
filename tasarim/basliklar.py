@@ -35,7 +35,10 @@ def gun_sayisi(t):
         return None
     if t.get('baslangic') and t.get('bitis'):
         fark = datetime.date.fromisoformat(t['bitis']) - datetime.date.fromisoformat(t['baslangic'])
-        if fark.days + 1 != int(g):
+        # Programı "Buluşma" ile başlayan tur gece yarısından sonra uçar (örn. Dubai): buluşma akşamı gün sayılmaz
+        prog = t.get('program') or []
+        bulusma = bool(prog) and prog[0]['x'].strip() == 'Buluşma'
+        if fark.days + 1 - int(g) not in ((0, 1) if bulusma else (0,)):
             return None
     return int(g)
 

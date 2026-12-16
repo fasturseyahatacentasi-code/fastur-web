@@ -23,6 +23,7 @@ DOKUNMAZ: ana sayfa, hakkımızda, haberler, iletişim, talep formu, hukuki sayf
 import json, os, re, sys, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from basliklar import tur_basligi, kategori_basligi   # arama başlıkları: yıl + gün + şehirler (15.12.2026)
+import kategori_metin                                 # kategori giriş metni + SSS (kaynak/kategori-metin.json)
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'docs'))
 BUGUN = datetime.date.today().isoformat()
@@ -648,8 +649,8 @@ def main():
             g = (f'<div class="wrap"><div class="bos" style="margin:40px 0 64px"><strong>Bu kategoride şu an yayında tur yok.</strong><br>'
                  f'Yeni programlar için bizi arayın ya da <a href="../../talep/">talep formunu</a> doldurun.<br><br><a class="btn btn-hat" href="../">Tüm turlara dön</a></div></div>')
         yaz(f'turlar/{k["slug"]}/index.html', kabuk(
-            V, kategori_basligi(k['ad'], ts, aktif_mi), f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.', '../../', f'turlar/{k["slug"]}/',
-            (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g), sayfa='turlar', noindex=k['slug'] in gizli_kat(V)))
+            V, kategori_basligi(k['ad'], ts, aktif_mi), kategori_metin.aciklama(k['slug'], ts, aktif_mi) or f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.','../../', f'turlar/{k["slug"]}/',
+            (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g) + kategori_metin.govde(k['slug'], ts, aktif_mi, '../../'), sayfa='turlar', ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi),noindex=k['slug'] in gizli_kat(V)))
 
     # tur detayları
     ASIL = asil_sayfalar(V)

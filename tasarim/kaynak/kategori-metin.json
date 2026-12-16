@@ -1,0 +1,21 @@
+{
+  "fas": {
+    "aciklama": "Fas turları: {gun:Fas'ın Renkleri}, {gun:Büyük Fas Turu} ve {gun:Fas ve İspanya Endülüs Turu} günlük programlar. Kazablanka, Fes, Marakeş, Şafşavan. Fas vizesiz. Tarih ve fiyatlar Fas Tur'da.",
+    "baslik": "Size uygun Fas turu hangisi?",
+    "giris": [
+      "Fas turlarımız üç ayrı programdan oluşur. Üçünde de Kazablanka, Rabat ve Marakeş vardır; aralarındaki fark süre ve rotadır. Türkiye Cumhuriyeti vatandaşları Fas'a vizesiz gider, turlarımızda Türkçe rehberlik verilir.",
+      "{tur:Fas'ın Renkleri} {gun:Fas'ın Renkleri} gün sürer, Air Arabia ile her hafta perşembe kalkar. Rabat, Meknes, Fes, Marakeş ve Kazablanka'yı görürsünüz; Marakeş'te iki gününüz serbesttir. Kısa bir tatilde Fas'ı tanımak isteyenler için düşünülmüştür.",
+      "{tur:Büyük Fas Turu} {gun:Büyük Fas Turu} gün sürer ve Türk Hava Yolları ile yapılır. Bu rotaya kuzeydeki Tanca ile mavi sokaklarıyla tanınan Şafşavan da eklenir. Fes'in eski şehri, Majorelle Bahçesi, Bahia Sarayı ve Chez Ali gösterisi programın içindedir; ekstra tur ödemesi yoktur.",
+      "{tur:Fas ve İspanya Endülüs Turu} {gun:Fas ve İspanya Endülüs Turu} günde iki ülkeyi birleştirir. Tanca'dan feribotla Cebelitarık Boğazı'nı geçer, Sevilla, Kurtuba ve Gırnata'ya gidersiniz. Kurtuba Ulu Camisi ile Elhamra Sarayı'nın giriş ücretleri fiyata dahildir. İspanya için Schengen vizesi gerekir; yeşil pasaport sahiplerinden istenmez.",
+      "Bütün kalkışları {takvim:tur takviminde} görebilir, size uyan tarih için {talep:bilgi isteyebilirsiniz}."
+    ],
+    "sssBaslik": "Fas turları hakkında sık sorulanlar",
+    "sss": [
+      ["Fas turu için vize gerekiyor mu?", "Hayır. Türkiye Cumhuriyeti vatandaşları Fas'a turistik seyahatlerde 90 güne kadar vizesiz girer. Fas ve İspanya Endülüs turunda İspanya için Schengen vizesi gerekir; yeşil pasaport sahiplerinden istenmez."],
+      ["Fas turları kaç gün sürüyor?", "Fas'ın Renkleri {gun:Fas'ın Renkleri} gün, Büyük Fas Turu {gun:Büyük Fas Turu} gün, Fas ve İspanya Endülüs Turu {gun:Fas ve İspanya Endülüs Turu} gündür."],
+      ["Turlarda hangi şehirler geziliyor?", "Kazablanka, Rabat ve Marakeş üç turda da vardır. Fes, Fas'ın Renkleri ve Büyük Fas turlarındadır. Meknes yalnız Fas'ın Renkleri, Şafşavan yalnız Büyük Fas turundadır. Endülüs turunda Sevilla, Kurtuba ve Gırnata da gezilir."],
+      ["Tur fiyatına neler dahil?", "Üç turda da gidiş-dönüş uçak bileti, otel konaklaması, kahvaltı ve akşam yemekleri, havalimanı transferleri, Türkçe rehberlik ve seyahat sigortası fiyata dahildir. Öğle yemekleri, içecekler ve yurt dışı çıkış harcı dahil değildir. Ayrıntılı liste her turun kendi sayfasındadır."],
+      ["Fas'a ne zaman gidilir?", "Gezmek için en uygun dönemler mart–mayıs ve eylül–kasım aylarıdır. Yazın sıcaklık çok yüksek olabilir. Fas'ın Renkleri her hafta perşembe kalkar; diğer turların tarihleri tur takvimindedir."]
+    ]
+  }
+}
