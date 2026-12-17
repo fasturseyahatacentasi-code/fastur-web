@@ -21,7 +21,8 @@ KAYNAK DOSYALAR
 import json,re,os,sys,html,importlib.util
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kartpostal_pul as KP   # 23.11.2026 Dünya Rotaları pul ve simgeleri
+import yapisal
+import kartpostal_pul as KP  # 23.11.2026 Dünya Rotaları pul ve simgeleri
 W=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 D=os.path.join(W,'docs')
 spec=importlib.util.spec_from_file_location('ut',os.path.join(W,'tasarim','uret_turlar.py')); ut=importlib.util.module_from_spec(spec); spec.loader.exec_module(ut)
@@ -231,7 +232,7 @@ def yazi_ld(h, govde):
     d=[{"@context":"https://schema.org","@type":"BlogPosting","headline":h['baslik'],"description":h.get('ozet',''),"datePublished":h['tarih'],"dateModified":h.get('guncelleme',h['tarih']),
         "image":alan+h['gorsel'],"author":{"@type":"Organization","name":h.get('yazar','Fas Tur')},"publisher":{"@type":"Organization","name":"Fas Tur","logo":{"@type":"ImageObject","url":alan+"assets/img/genel/logo/fastur-logo-kare.png"}},
         "mainEntityOfPage":alan+'haberler/'+h['slug']+'/',"inLanguage":"tr-TR"}]
-    sss=re.findall(r'<details class="sss"><summary>(.*?)</summary><p>(.*?)</p></details>',govde,re.S)
+    sss=re.findall(r'<details class="sss"><summary>(.*?)</summary><p>(.*?)</p></details>',govde,re.S) or yapisal.numarali_sss(govde)   # "20 soru" yazısı: numaralı başlıklar (16.12.2026)
     if sss: d.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":re.sub('<[^>]+>','',q),"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in sss]})
     return ''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>\n' for x in d)
 for h in haberler:

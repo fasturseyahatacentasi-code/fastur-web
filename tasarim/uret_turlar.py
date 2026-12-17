@@ -23,6 +23,7 @@ DOKUNMAZ: ana sayfa, hakkımızda, haberler, iletişim, talep formu, hukuki sayf
 import json, os, re, sys, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from basliklar import tur_basligi, kategori_basligi   # arama başlıkları: yıl + gün + şehirler (15.12.2026)
+import yapisal                                        # TouristTrip işaretlemesi (16.12.2026)
 import kategori_metin                                 # kategori giriş metni + SSS (kaynak/kategori-metin.json)
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'docs'))
@@ -584,7 +585,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 {dh}
 </div>{yan}</div>
 {benzer_html}'''
-    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'],
+    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']),
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
 
 
