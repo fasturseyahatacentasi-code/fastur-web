@@ -67,6 +67,15 @@
       '</div><div class="alt-son">' + tursab + '<span>© ' + new Date().getFullYear() + ' Fas Tur</span></div></div></footer>' +   /* 21.11.2026 Hilal Hanım: TÜRSAB logosu solda */
       '<a class="asistan" href="' + wa('Merhaba, bilgi almak istiyorum.') + '" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><span class="nokta foto"><img src="' + K + 'assets/img/karakter/karakter-ifade-1.png" alt="" width="46" height="46"></span><span><b>' + rehberAd() + '</b><small>' + hk('asistan', 'Sorunuz mu var? Yazın.') + '</small></span></a>';
   }
+  /* 21.12.2026 Hilal Hanım: telefonda altta hep duran WhatsApp şeridi (ikinci numara: Meta yapay zekâ temsilcisi orada). Görünürlük CSS'te: yalnız ≤700px */
+  if (S.whatsapp2 && !document.querySelector('.wa-serit')) {
+    var ws = document.createElement('a');
+    ws.className = 'wa-serit'; ws.target = '_blank'; ws.rel = 'noopener';
+    ws.href = 'https://wa.me/' + S.whatsapp2 + '?text=' + encodeURIComponent('Merhaba, bilgi almak istiyorum.');
+    ws.setAttribute('aria-label', 'WhatsApp ile yazın');
+    ws.innerHTML = WA_SVG + '<span><b>WhatsApp\'tan sorun</b><small>' + esc(S.telefon2Goster || '') + '</small></span><i aria-hidden="true">›</i>';
+    B.appendChild(ws); B.classList.add('wa-serit-var');
+  }
   document.querySelectorAll('[data-rehber-ad]').forEach(function (e) { e.textContent = rehberAd() + ((RH.unvan && RH.unvan !== '[?]') ? ' · ' + RH.unvan : ''); });
   document.querySelectorAll('[data-hikaye]').forEach(function (e) { var h = HK[e.getAttribute('data-hikaye')]; if (h && h.cumle) e.textContent = h.cumle; });
   document.querySelectorAll('[data-bolum]').forEach(function (e) { var h = HK[e.getAttribute('data-bolum')]; if (h && h.bolum) e.textContent = h.bolum; });
@@ -295,7 +304,7 @@
 /* Ziyaret ölçümü (Hilal Hanım 03.12.2026): tek dosya assets/js/olcum.js; kimlik veri.js > site.olcumKimligi. Onay olmadan Google'a istek gitmez.
    olcum.js değişince aşağıdaki ?v= değeri güncellenir (md5 ilk 8 hane). */
 (function () {
-  var s = document.createElement('script'); s.src = (document.body.getAttribute('data-kok') || './') + 'assets/js/olcum.js?v=551d7296'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = (document.body.getAttribute('data-kok') || './') + 'assets/js/olcum.js?v=dae6f609'; document.body.appendChild(s);
 })();
 
 /* Tıklayınca yüklenen YouTube (Hilal Hanım 04.12.2026): düğmeye basılınca iframe kurulur; öncesinde YouTube a istek gitmez. */

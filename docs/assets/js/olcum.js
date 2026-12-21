@@ -85,6 +85,7 @@
   /* Bağlantının sitedeki yeri: numara ya da mesaj metni DEĞİL, yalnız konum adı */
   function konum(a) {
     if (a.closest('.asistan')) return 'okay_dugmesi';
+    if (a.closest('.wa-serit')) return 'alt_serit';   /* 21.12.2026 telefondaki sabit WhatsApp şeridi */
     if (a.closest('.alt-bilgi')) return 'alt_bilgi';
     if (a.closest('.hud, .pano')) return 'menu';
     if (a.closest('form')) return 'form';
