@@ -215,11 +215,32 @@ def alt_bilgi_ham(V, kok):
             f'<div class="alt-son">{("<span>A Grubu TÜRSAB belgeli seyahat acentası · Belge No " + e(ts) + "</span>") if ts else ""}<span>© Fas Tur</span></div></div></footer>')
 
 
+_OG_BOYUT = {}
+def og_boyut_etiketi(rel):
+    """21.12.2026 (Hilal Hanım onayı): WhatsApp/Instagram bağlantı önizlemesi net çıksın diye paylaşım görselinin
+    tür ve boyut etiketleri. Görsel okunamazsa boş döner (sayfa yine üretilir)."""
+    if rel not in _OG_BOYUT:
+        ek = ''
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(KOK, rel)) as im:
+                w, h = im.size
+                tur = {'JPEG': 'image/jpeg', 'PNG': 'image/png', 'WEBP': 'image/webp'}.get(im.format, '')
+            ek = (f'\n<meta property="og:image:type" content="{tur}">' if tur else '') + \
+                 f'\n<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">'
+        except Exception:
+            ek = ''
+        _OG_BOYUT[rel] = ek
+    return _OG_BOYUT[rel]
+
+
 def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', noindex=False, og_gorsel=None, ek_script=''):
     S = V['site']
     alan = S['alanAdi'].rstrip('/') + '/'
     can = alan + yol_canonical
-    og = alan + (og_gorsel or 'assets/img/genel/fastur-paylasim-fes.jpg')
+    og_rel = og_gorsel or 'assets/img/genel/fastur-paylasim-fes.jpg'
+    og = alan + og_rel
+    og_ek = og_boyut_etiketi(og_rel)
     tam_baslik = baslik if baslik.endswith('Fas Tur') else f'{baslik} | Fas Tur'
     return f'''<!doctype html>
 <html lang="tr">
@@ -239,6 +260,7 @@ def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', 
 <meta property="og:title" content="{e(tam_baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:image" content="{e(og)}">
+<meta property="og:url" content="{e(can)}">{og_ek}
 <meta name="theme-color" content="#12385a">
 <script>/* tek zemin, hep gece (Hilal Hanım 15.11.2026: gece/gündüz kafa karıştırıyor) */document.documentElement.setAttribute('data-mod','gece');if(!/[?&]zemin=eski/.test(location.search)){{document.documentElement.setAttribute('data-zemin','tek');document.documentElement.classList.add('video-zemin')}}try{{localStorage.removeItem('ft_mod');localStorage.removeItem('ft_zemin')}}catch(e){{}}</script>
 <link rel="icon" href="{kok}assets/img/genel/favicon.svg" type="image/svg+xml">
