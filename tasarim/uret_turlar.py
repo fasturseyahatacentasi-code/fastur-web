@@ -147,13 +147,14 @@ def ana_sayfa_yaklasan(V):
             f.write(yeni)
 
 
-TAKVIM_DURUM = {'musait': ('Müsait', 'tk-musait'), 'kapali': ('Satışa kapandı', 'tk-kapali'), 'sorunuz': ('Sorunuz', 'tk-sorunuz')}
+TAKVIM_DURUM = {'musait': ('Müsait', 'tk-musait'), 'yakin': ('Müsaitliği sorunuz', 'tk-sorunuz'), 'kapali': ('Satışa kapandı', 'tk-kapali'), 'sorunuz': ('Sorunuz', 'tk-sorunuz')}
 GUN_NO = [('cumartesi', 5), ('carsamba', 2), ('çarşamba', 2), ('persembe', 3), ('perşembe', 3), ('pazartesi', 0), ('sali', 1), ('salı', 1), ('cuma', 4), ('pazar', 6)]   # Python: pazartesi=0
 
 
 def takvim_govde(V, kok):
     """takvim.js ile aynı satırlar (filtresiz)."""
     bugun = datetime.date.fromisoformat(BUGUN)
+    yakin = (bugun + datetime.timedelta(days=14)).isoformat()
     satirlar = []
     for t in V['turlar']:
         if not t.get('aktif'):
@@ -161,7 +162,10 @@ def takvim_govde(V, kok):
         d = t.get('takvimDurum') if t.get('takvimDurum') in TAKVIM_DURUM else 'sorunuz'
         td = t.get('takvimTarihDurum') or {}
         def ekle(g, b):
-            satirlar.append((g, b, t, td.get(g) if td.get(g) in TAKVIM_DURUM else d))
+            du = td.get(g) if td.get(g) in TAKVIM_DURUM else d
+            if du == 'musait' and g <= yakin:   # 23.12.2026 (Hilal Hanım): kalkışa 14 gün kala "Müsaitliği sorunuz"
+                du = 'yakin'
+            satirlar.append((g, b, t, du))
         if t.get('baslangic'):
             if t['baslangic'] >= BUGUN:
                 ekle(t['baslangic'], t.get('bitis') or '')

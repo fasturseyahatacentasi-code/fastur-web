@@ -13,19 +13,21 @@
   var FT = window.FT || {}, K = document.body.getAttribute('data-kok') || './';
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   var GUN = [['cumartesi', 6], ['carsamba', 3], ['çarşamba', 3], ['persembe', 4], ['perşembe', 4], ['pazartesi', 1], ['sali', 2], ['salı', 2], ['cuma', 5], ['pazar', 0]];
-  var DURUM = { musait: ['Müsait', 'tk-musait'], kapali: ['Satışa kapandı', 'tk-kapali'], sorunuz: ['Sorunuz', 'tk-sorunuz'] };
+  var DURUM = { musait: ['Müsait', 'tk-musait'], yakin: ['Müsaitliği sorunuz', 'tk-sorunuz'], kapali: ['Satışa kapandı', 'tk-kapali'], sorunuz: ['Sorunuz', 'tk-sorunuz'] };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function tarihD(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function tr(s) { var d = tarihD(s); return d.getDate() + ' ' + AY[d.getMonth()] + ' ' + d.getFullYear(); }
   function sure(g) { g = +g || 0; return g ? (g > 1 ? (g - 1) + ' Gece ' : '') + g + ' Gün' : '—'; }
   var bugun = new Date(); bugun.setHours(0, 0, 0, 0); var BUGUN = iso(bugun);
+  /* 23.12.2026 (Hilal Hanım): kalkışa 14 gün ve daha az kalan açık tarihte "Müsait" yerine "Müsaitliği sorunuz" yazar */
+  var YAKIN = new Date(bugun); YAKIN.setDate(YAKIN.getDate() + 14); YAKIN = iso(YAKIN);
 
   var satirlar = [];
   (FT.turlar || []).filter(function (t) { return t.aktif; }).forEach(function (t) {
     var d = DURUM[t.takvimDurum] ? t.takvimDurum : 'sorunuz', f = t.fiyat || '';
     var td = t.takvimTarihDurum || {};   /* tarihe özel durum (panelden aktarılır), örn. {"2026-11-19":"kapali"} */
-    function ekle(g, b) { satirlar.push({ t: t, gidis: g, donus: b, durum: DURUM[td[g]] ? td[g] : d, fiyat: f }); }
+    function ekle(g, b) { var du = DURUM[td[g]] ? td[g] : d; if (du === 'musait' && g <= YAKIN) du = 'yakin'; satirlar.push({ t: t, gidis: g, donus: b, durum: du, fiyat: f }); }
     if (t.baslangic) { if (t.baslangic >= BUGUN) ekle(t.baslangic, t.bitis || ''); return; }   /* kalkış günü geçince takvimden çıkar (14.11.2026) */
     if (t.tekrar && /hafta/i.test(t.tekrar)) {
       var m = null, low = t.tekrar.toLocaleLowerCase('tr');
