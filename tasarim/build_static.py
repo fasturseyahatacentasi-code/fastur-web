@@ -198,7 +198,7 @@ home=f'''<section class="kahraman" id="yola-cikis"{durak()}><div class="harita" 
 </div></section>
 <section class="bolum kum" id="sira-sizde"{durak(G+'hero-fas.jpg',G+'bolge-fas.jpg')}><div class="wrap"><div class="cagri"><div><span class="etiket" data-bolum="sira-sizde">Bölüm 5 · Sıra sizde</span><h2>Hayalinizdeki turu birlikte <em>planlayalım</em></h2>{konus('sira-sizde','karakter-ifade-1.png','50% 18%')}</div>
 <div class="dugmeler"><a class="btn btn-ana" href="talep/">Talep Bırakın</a><a class="btn btn-wa" data-wa href="https://wa.me/{site['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a></div></div></div></section>'''
-yaz('index.html',ut.kabuk(V,('Umre, ' if UMRE else '')+'Fas, Mısır, Avrupa ve Asya Turları','Fas Tur: '+('Umre, ' if UMRE else '')+'Fas, Mısır, Avrupa, Orta ve Uzak Asya, Cruise ve yurtiçi turlar. Programları inceleyin, bilgi ve rezervasyon talebi gönderin.','./','',home,sayfa='ana',ek_script='<script defer src="assets/img/harita/harita-veri.js"></script>\n<script defer src="assets/js/harita.js"></script>\n<script defer src="assets/js/ucus.js"></script>\n',ek_head=f'<script type="application/ld+json">{ld}</script>'))
+yaz('index.html',ut.kabuk(V,'Fas Tur Seyahat Acentesi | '+('Umre, ' if UMRE else '')+'Fas, Mısır, Avrupa ve Asya Turları','TÜRSAB A Grubu (Belge No 9165). Her perşembe Fas turu, Nil cruise\'lu Büyük Mısır, Japonya, Özbekistan ve daha fazlası. WhatsApp 0532 356 69 59.','./','',home,sayfa='ana',ek_script='<script defer src="assets/img/harita/harita-veri.js"></script>\n<script defer src="assets/js/harita.js"></script>\n<script defer src="assets/js/ucus.js"></script>\n',ek_head=f'<script type="application/ld+json">{ld}</script>'))
 
 # ---------------- hakkımızda
 hk=P['sayfalar']['hakkimizda']
@@ -246,7 +246,8 @@ for h in haberler:
 <div class="metin makale"><div class="meta-satir">{ut.tarih_tr(h['tarih'])} · {html.escape(h['yazar'])}</div>{govde}
 <p style="margin-top:2em"><a class="btn btn-ana" href="../../talep/">Bu rota için bilgi alın</a></p></div></div>
 <section class="bolum kum"><div class="wrap"><h2>Diğer yazılar</h2><div class="izgara g3">{''.join(haber_kart(x,'../../') for x in diger)}</div></div></section>'''
-    yaz(f'haberler/{h["slug"]}/index.html',ut.kabuk(V,h['baslik'],h['ozet'] or h['baslik'],'../../',f'haberler/{h["slug"]}/',body,sayfa='haberler',og_gorsel=h['gorsel'],ek_head=yazi_ld(h,govde)))
+    # seoBaslik/seoAciklama: yalnız Google'da görünen başlık/açıklama; sayfadaki başlık (h1) ve kart özeti değişmez (24.12.2026)
+    yaz(f'haberler/{h["slug"]}/index.html',ut.kabuk(V,h.get('seoBaslik') or h['baslik'],h.get('seoAciklama') or h['ozet'] or h['baslik'],'../../',f'haberler/{h["slug"]}/',body,sayfa='haberler',og_gorsel=h['gorsel'],ek_head=yazi_ld(h,govde)))
 
 # ---------------- iletişim
 S=site

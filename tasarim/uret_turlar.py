@@ -245,7 +245,7 @@ def kabuk(V, baslik, aciklama, kok, yol_canonical, govde, sayfa='', ek_head='', 
     og_rel = og_gorsel or 'assets/img/genel/fastur-paylasim-fes.jpg'
     og = alan + og_rel
     og_ek = og_boyut_etiketi(og_rel)
-    tam_baslik = baslik if baslik.endswith('Fas Tur') else f'{baslik} | Fas Tur'
+    tam_baslik = baslik if (baslik.endswith('Fas Tur') or baslik.startswith('Fas Tur Seyahat Acentesi')) else f'{baslik} | Fas Tur'
     return f'''<!doctype html>
 <html lang="tr">
 <head>
@@ -532,6 +532,33 @@ def asil_sayfalar(V):
     return asil
 
 
+AYLAR_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+
+def tur_aciklamasi(t, aktif, talep_topla, asil, S):
+    """Google'da görünen açıklama (Hilal Hanım onayı 24.12.2026): ad + gün + güzergâh + kalkış bilgisi + WhatsApp.
+    Kalkış bilgisi veri.js'ten gelir, elle yazılmaz."""
+    ad = re.sub(r'\s*\(.*?\)', '', t['ad']).strip()
+    bas = f'{ad} {t["gun"]} gün' if t.get('gun') else ad
+    duraklar = [s.strip() for s in (t.get('guzergah') or '').split(',') if s.strip()]
+    if len(duraklar) > 7:   # uzun güzergâhta ilk 5 durak + son durak
+        duraklar = duraklar[:5] + duraklar[-1:]
+    rota = ', '.join(duraklar)
+    cumle = [f'{bas}: {rota}.' if rota else f'{bas}.']
+    if aktif and t.get('baslangic'):
+        y, m, d = t['baslangic'].split('-')
+        cumle.append(f'{"Sıradaki kalkış" if asil else "Kalkış"} {int(d)} {AYLAR_TR[int(m) - 1]} {y}.')
+    elif aktif and t.get('tekrar'):
+        cumle.append(re.sub(r'^Her hafta ', 'Her ', t['tekrar']) + ' kalkış.')
+    elif talep_topla:
+        cumle.append('Yeni dönem planlanıyor, tarih isteğinizi bırakın.')
+    else:
+        cumle.append('Yeni dönem tarihleri için bilgi alın.')
+    tel = S.get('telefon2Goster') or S.get('telefonGoster') or ''
+    cumle.append(f'Program, tarih ve fiyatlar; WhatsApp {yerel_tel(tel)}.' if tel else 'Program, tarih ve fiyatlar.')
+    return ' '.join(cumle)[:300]
+
+
 def detay_sayfasi(V, t, kats, kok, asil_slug=None):
     S = V['site']
     aktif = aktif_mi(t)
@@ -592,12 +619,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 <a class="btn btn-hat btn-blok" href="tel:{e(S['telefon'])}">Ara · {e(yerel_tel(S['telefonGoster']))}</a></div></div>
 <div class="kutu" style="font-size:14px;color:var(--soluk)">Tarih, fiyat ve kontenjan değişebilir. Güncel bilgi için lütfen bizimle iletişime geçin.</div>
 </aside>'''
-    desc_parca = [t['ad']]
-    if t.get('gun'):
-        desc_parca.append(f'{t["gun"]} gün')
-    if t.get('guzergah'):
-        desc_parca.append(t['guzergah'])
-    aciklama = (' · '.join(desc_parca) + '. Programı inceleyin, güncel tarih ve fiyat için Fas Tur\'a bilgi / rezervasyon talebi gönderin.')[:300]
+    aciklama = tur_aciklamasi(t, aktif, talep_topla, asil_slug in (None, t['slug']), S)
     govde = f'''<!-- tur id: {t['id']} · eski adres: {e(t.get('eskiAdres', ''))} · teyit: {e(t.get('teyit', ''))} -->
 <section class="tur-kapak" data-durak data-giris data-kalkis="{e(t.get('baslangic') or '')}" data-gorsel="{e(t.get('gorsel') or '')}">{'' if t.get('kapakFoto') is False else f'<img src="{kok}{e(t["gorsel"])}" alt="" width="1100" height="620">'}<div class="wrap">
 <nav class="kirinti" aria-label="Sayfa yolu"><a href="{kok}">Ana sayfa</a><span>/</span><a href="{kok}turlar/">Turlar</a><span>/</span><a href="{kok}turlar/{e(t['kategori'])}/">{e(kat_ad)}</a></nav>
