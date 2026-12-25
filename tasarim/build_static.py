@@ -216,7 +216,7 @@ yaz('hakkimizda/index.html',ut.kabuk(V,'Hakkımızda','Fas Tur, 2016\'dan beri b
 si=P['sayfalar']['seyahat_ipuclari'].split('<h3>İçindekiler</h3>')[0]
 si=si.replace('Kampanyaları takip etmek için bültenimize abone olabilirsiniz: <strong>fasturtravel.com</strong>.','Kampanyaları takip etmek için sitemizi ve Instagram hesabımızı izleyebilirsiniz.')
 si=si.replace(' Fırsatları kaçırmamak için e-bültenimize abone olmayı unutmayın.','')
-si=si.replace('Size en uygun uçuş ve kampanyalar için bizimle iletişime geçin: <strong>fasturseyahatacentasi@gmail.com</strong> veya iletişim sayfamızdan.','Size en uygun uçuş ve kampanyalar için bizimle iletişime geçin: <strong>fasturseyahatacentasi@gmail.com</strong> veya <a href="../iletisim/">iletişim sayfamızdan</a>.')
+si=si.replace(f'Size en uygun uçuş ve kampanyalar için bizimle iletişime geçin: <strong>{site["eposta"]}</strong> veya iletişim sayfamızdan.',f'Size en uygun uçuş ve kampanyalar için bizimle iletişime geçin: <strong>{site["eposta"]}</strong> veya <a href="../iletisim/">iletişim sayfamızdan</a>.')   # 25.12.2026: adres koda yazılmaz, veri.js site.eposta'dan gelir
 si='<!-- Eski sitedeki "bülten aboneliği" cümleleri çıkarıldı (yeni sitede bülten yok). -->\n'+si
 yaz('seyahat-ipuclari/index.html',ut.kabuk(V,'Seyahat İpuçları','Uçuşu daha konforlu ve bütçe dostu yapmak için pratik öneriler: bilet, uçuş öncesi hazırlık, uçuş sırası ve varış.','../','seyahat-ipuclari/',
  sp('Seyahat İpuçları',P['sayfalar']['seyahat_ipuclari_lead'],[('Seyahat İpuçları',None)],'../')+f'<div class="dar"><div class="metin">{si}</div></div>',sayfa='ipuclari'))
