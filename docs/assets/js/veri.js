@@ -169,7 +169,8 @@ window.FT = {
       "galeri": [{"src": "assets/img/turlar/fas-renkleri-kazablanka.jpg", "alt": "Kazablanka · 2. Hasan Camii"}, {"src": "assets/img/turlar/fas-renkleri-rabat.jpg", "alt": "Rabat · Udaya Kalesi"}, {"src": "assets/img/turlar/fas-renkleri-meknes.jpg", "alt": "Meknes · Bab Mansour"}, {"src": "assets/img/turlar/fas-renkleri-fes.jpg", "alt": "Fes · Medina ve Karaviyyin"}],
       "aktif": true,
       "teyit": "firma teyitli (28.10.2026)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏙️", "5 Şehir"], ["🍽️", "Kahvaltı ve Akşam Yemeği Dahil"], ["🗺️", "Şehir Turları Dahil"], ["🗣️", "Türkçe Rehberlik"]]
     },
     {
       "id": 92,
@@ -193,7 +194,8 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur programı (PDF 13.11.2026); Hilal Hanım 13.11.2026: dönüş +1 gün (29.03 ve 20.04 kalkışları), dahil listesi esas, vize: Vizesiz",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🗾", "2 Ülke: Japonya ve Güney Kore"], ["🚄", "Shinkansen Hızlı Tren"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tapınak ve Saray Girişleri Dahil"]]
     },
     {
       "id": 93,
@@ -217,7 +219,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🗾", "2 Ülke: Japonya ve Güney Kore"], ["🚄", "Shinkansen Hızlı Tren"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tapınak ve Saray Girişleri Dahil"]]
     },
     {
       "id": 94,
@@ -241,7 +244,8 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur programı (PDF 13.11.2026); Hilal Hanım 13.11.2026: dönüş +1 gün (29.03 ve 20.04 kalkışları), dahil listesi esas, vize: Vizesiz",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🗾", "2 Ülke: Japonya ve Güney Kore"], ["🚄", "Shinkansen Hızlı Tren"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tapınak ve Saray Girişleri Dahil"]]
     },
     {
       "id": 95,
@@ -265,7 +269,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (18.11.2026) — Hilal Hanım onayladı 18.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🗾", "2 Ülke: Japonya ve Güney Kore"], ["🚄", "Shinkansen Hızlı Tren"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tapınak ve Saray Girişleri Dahil"]]
     },
     {
       "id": 96,
@@ -289,7 +294,9 @@ window.FT = {
       "takvimDurum": "sorunuz",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 97,
@@ -313,7 +320,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (18.11.2026) — Hilal Hanım onayladı 18.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 98,
@@ -337,7 +346,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 99,
@@ -361,7 +372,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (25.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 100,
@@ -385,7 +398,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 158,
@@ -409,7 +424,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 159,
@@ -433,7 +450,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚢", "3 Gece Nil Cruise"], ["🏛️", "Yeni Büyük Mısır Müzesi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🚤", "Hurgada Tekne Turu"]],
+      "vizeKisa": "Kapıda Vize (40$)"
     },
     {
       "id": 101,
@@ -457,7 +476,9 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Oteller"], ["🕌", "Tac Mahal Girişi Dahil"], ["🚙", "Amber Kalesi'ne Jeep ile"], ["🛺", "Rikşa Gezileri Dahil"]],
+      "vizeKisa": "Hindistan Vizesi Gerekli"
     },
     {
       "id": 102,
@@ -481,7 +502,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (18.11.2026) — Hilal Hanım onayladı 18.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Oteller"], ["🕌", "Tac Mahal Girişi Dahil"], ["🚙", "Amber Kalesi'ne Jeep ile"], ["🛺", "Rikşa Gezileri Dahil"]],
+      "vizeKisa": "Hindistan Vizesi Gerekli"
     },
     {
       "id": 103,
@@ -505,7 +528,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏜️", "Wadi Rum'da Jeep Safari"], ["⛺", "1 Gece Mars Çadırında"], ["🎫", "Müze Girişleri Dahil"], ["🚤", "Akabe'de Cam Tabanlı Tekne"]]
     },
     {
       "id": 104,
@@ -529,7 +553,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (25.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏜️", "Wadi Rum'da Jeep Safari"], ["⛺", "1 Gece Mars Çadırında"], ["🎫", "Müze Girişleri Dahil"], ["🚤", "Akabe'de Cam Tabanlı Tekne"]]
     },
     {
       "id": 105,
@@ -554,7 +579,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌏", "4 Ülke"], ["🚢", "Ha Long'da 1 Gece Cruise"], ["🏨", "5* Kalitesinde Oteller"], ["🎫", "Aktivite ve Girişler Dahil"]],
+      "vizeKisa": "Vize Gerekli (e-vize ve kapıda vize)"
     },
     {
       "id": 106,
@@ -578,7 +605,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌏", "3 Ülke"], ["🚁", "Bali'de Helikopter Turu"], ["🎢", "Universal Studios Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Bali'de Varışta Vize"
     },
     {
       "id": 107,
@@ -602,7 +631,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayı bekliyor",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌏", "3 Ülke"], ["🚁", "Bali'de Helikopter Turu"], ["🎢", "Universal Studios Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Bali'de Varışta Vize"
     },
     {
       "id": 152,
@@ -626,7 +657,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌏", "3 Ülke"], ["🚁", "Bali'de Helikopter Turu"], ["🎢", "Universal Studios Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Bali'de Varışta Vize"
     },
     {
       "id": 157,
@@ -650,7 +683,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌏", "3 Ülke"], ["🚁", "Bali'de Helikopter Turu"], ["🎢", "Universal Studios Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Bali'de Varışta Vize"
     },
     {
       "id": 108,
@@ -674,7 +709,8 @@ window.FT = {
       "takvimDurum": "sorunuz",
       "teyit": "Burak Tur programı (PDF 13.11.2026); Hilal Hanım onayladı 13.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 109,
@@ -698,7 +734,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 110,
@@ -722,7 +759,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 111,
@@ -746,7 +784,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 112,
@@ -770,7 +809,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 113,
@@ -794,7 +834,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 114,
@@ -818,7 +859,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 115,
@@ -842,7 +884,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 116,
@@ -866,7 +909,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 117,
@@ -890,7 +934,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏨", "5 Yıldızlı Otel"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Kale, Tekke ve Tünel Girişleri"], ["🐑", "Kuzu Çevirme Ziyafeti"]]
     },
     {
       "id": 118,
@@ -914,7 +959,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏙️", "6 Şehir"], ["🍽️", "Akşam Yemekleri Dahil"], ["🐎", "Chez Ali Fantasia Show"], ["🌺", "Majorelle ve Bahia Girişleri"]]
     },
     {
       "id": 119,
@@ -938,7 +984,8 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026; 23.11.2026 Burak listesinden çıktı, satış kapatıldı (Hilal Hanım onayı)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏙️", "6 Şehir"], ["🍽️", "Akşam Yemekleri Dahil"], ["🐎", "Chez Ali Fantasia Show"], ["🌺", "Majorelle ve Bahia Girişleri"]]
     },
     {
       "id": 120,
@@ -962,7 +1009,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (18.11.2026) — Hilal Hanım onayladı 18.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏜️", "Çöl Safarisi ve Kampta Akşam Yemeği"], ["🚤", "Akşam Yemekli Tekne Turu"], ["🌸", "Miracle Garden Girişi"], ["🏙️", "The View at The Palm Girişi"]],
+      "vizeKisa": "BAE Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 154,
@@ -986,7 +1035,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏜️", "Çöl Safarisi ve Kampta Akşam Yemeği"], ["🚤", "Akşam Yemekli Tekne Turu"], ["🌸", "Miracle Garden Girişi"], ["🏙️", "The View at The Palm Girişi"]],
+      "vizeKisa": "BAE Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 155,
@@ -1010,7 +1061,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🏜️", "Çöl Safarisi ve Kampta Akşam Yemeği"], ["🚤", "Akşam Yemekli Tekne Turu"], ["🌸", "Miracle Garden Girişi"], ["🏙️", "The View at The Palm Girişi"]],
+      "vizeKisa": "BAE Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 121,
@@ -1034,7 +1087,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026, yeniden satışta) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌌", "Kuzey Işıkları Turu"], ["🛷", "Husky Kızak Turu"], ["📸", "Profesyonel Fotoğrafçı"], ["🎫", "Ermitaj ve Metro Girişleri Dahil"]],
+      "vizeKisa": "Rusya E-Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 122,
@@ -1058,7 +1113,9 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌌", "Kuzey Işıkları Turu"], ["🛷", "Husky Kızak Turu"], ["📸", "Profesyonel Fotoğrafçı"], ["🎫", "Ermitaj ve Metro Girişleri Dahil"]],
+      "vizeKisa": "Rusya E-Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 123,
@@ -1082,7 +1139,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌌", "Kuzey Işıkları Turu"], ["🛷", "Husky Kızak Turu"], ["📸", "Profesyonel Fotoğrafçı"], ["🎫", "Ermitaj ve Metro Girişleri Dahil"]],
+      "vizeKisa": "Rusya E-Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 124,
@@ -1106,7 +1165,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 125,
@@ -1130,7 +1190,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 126,
@@ -1154,7 +1215,8 @@ window.FT = {
       "takvimDurum": "kapali",
       "teyit": "Burak Tur güncel listesi (18.11.2026) — Hilal Hanım onayladı 18.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 127,
@@ -1178,7 +1240,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 128,
@@ -1202,7 +1265,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 129,
@@ -1226,7 +1290,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 130,
@@ -1250,7 +1315,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 131,
@@ -1274,7 +1340,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 132,
@@ -1298,7 +1365,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 133,
@@ -1322,7 +1390,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 134,
@@ -1346,7 +1415,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (24.12.2026) — Hilal Hanım kuralı (23.12.2026)",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 135,
@@ -1370,7 +1440,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 136,
@@ -1394,7 +1465,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 137,
@@ -1418,7 +1490,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 138,
@@ -1442,7 +1515,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 139,
@@ -1466,7 +1540,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 140,
@@ -1490,7 +1565,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 141,
@@ -1514,7 +1590,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 142,
@@ -1538,7 +1615,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 143,
@@ -1562,7 +1640,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 144,
@@ -1586,7 +1665,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 145,
@@ -1610,7 +1690,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 146,
@@ -1634,7 +1715,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 147,
@@ -1658,7 +1740,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 148,
@@ -1682,7 +1765,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 149,
@@ -1706,7 +1790,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 156,
@@ -1730,7 +1815,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🚄", "Hızlı Tren Yolculuğu"], ["🕌", "Hive, Buhara, Semerkand, Taşkent"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"], ["🎫", "Programdaki Giriş Ücretleri Dahil"]]
     },
     {
       "id": 150,
@@ -1754,7 +1840,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.12.2026) — Hilal Hanım onayladı 23.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌍", "2 Ülke: Fas ve İspanya"], ["⛴️", "Cebelitarık Boğazı Feribotu"], ["🏰", "Elhamra Sarayı Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Schengen Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 151,
@@ -1778,7 +1866,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur programı (PDF 13.11.2026) — Hilal Hanım onayladı 14.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌍", "2 Ülke: Fas ve İspanya"], ["⛴️", "Cebelitarık Boğazı Feribotu"], ["🏰", "Elhamra Sarayı Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Schengen Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 153,
@@ -1802,7 +1892,9 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (23.11.2026) — Hilal Hanım onayladı 23.11.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["🌍", "2 Ülke: Fas ve İspanya"], ["⛴️", "Cebelitarık Boğazı Feribotu"], ["🏰", "Elhamra Sarayı Girişi"], ["🍽️", "Kahvaltı ve Akşam Yemekleri Dahil"]],
+      "vizeKisa": "Schengen Vizesi (yeşil pasaporta gerekmez)"
     },
     {
       "id": 160,
@@ -1827,7 +1919,8 @@ window.FT = {
       "teyit": "Burak Tur güncel listesi (25.12.2026) — Hilal Hanım onayladı 25.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
       "eskiAdres": "",
-      "oneCikanlar": [["✈️", "Türk Hava Yolları ile"], ["🏰", "5 Ülke"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tüm Müze Girişleri Dahil"], ["✅", "Ekstra Tur Ödemesi Yok"]]
+      "oneCikanlar": [["🏰", "5 Ülke"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tüm Müze Girişleri Dahil"], ["✅", "Ekstra Tur Ödemesi Yok"]],
+      "vizeKisa": "Schengen Vizesi (yeşil pasaporta gerekmez)"
     }
   ]
 };
