@@ -205,6 +205,10 @@ em,.isik{font-style:italic;background:var(--grad);-webkit-background-clip:text;b
 .tur-kapak .wrap{padding:130px 0 40px}
 .tur-kapak h1{max-width:18em;font-size:clamp(32px,5.4vw,64px)}
 .rozetler{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* 25.12.2026 Hilal Hanım: tur sayfası başında öne çıkanlar */
+.one-cikanlar{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-width:760px}
+.one-cikanlar li{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(10,16,44,.62);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:15px;backdrop-filter:blur(6px)}
+.one-cikanlar li span{font-size:18px;line-height:1}
 .rozet{background:var(--cam-2);backdrop-filter:blur(8px);border:1px solid var(--kenar);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
 .tur-duzen{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start;padding:36px 0 64px}
 @media(max-width:960px){.tur-duzen{grid-template-columns:1fr}.yan{order:-1}}

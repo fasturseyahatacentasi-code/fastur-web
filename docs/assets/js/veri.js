@@ -1826,7 +1826,8 @@ window.FT = {
       "takvimDurum": "musait",
       "teyit": "Burak Tur güncel listesi (25.12.2026) — Hilal Hanım onayladı 25.12.2026",
       "kaynak": "Burak Tur (yazılı izin, Hilal Hanım)",
-      "eskiAdres": ""
+      "eskiAdres": "",
+      "oneCikanlar": [["✈️", "Türk Hava Yolları ile"], ["🏰", "5 Ülke"], ["🍽️", "Akşam Yemekleri Dahil"], ["🎫", "Tüm Müze Girişleri Dahil"], ["✅", "Ekstra Tur Ödemesi Yok"]]
     }
   ]
 };

@@ -506,6 +506,14 @@ def yerel_tel(g):   # "+90 531 765 99 69" -> "0531 765 99 69"
     return '0' + g[4:] if g.startswith('+90 ') else g
 
 
+def one_cikanlar_html(t):
+    # 25.12.2026 Hilal Hanım: tur sayfasının başında öne çıkanlar kutuları. veri.js tur kaydında "oneCikanlar": [["✈️", "Türk Hava Yolları ile"], ...]
+    oc = t.get('oneCikanlar') or []
+    if not oc:
+        return ''
+    return '<ul class="one-cikanlar">' + ''.join(f'<li><span aria-hidden="true">{e(i)}</span>{e(m)}</li>' for i, m in oc) + '</ul>'
+
+
 def galeri_html(t, kok):
     # İsteğe bağlı fotoğraf galerisi (14.11.2026): veri.js tur kaydında "galeri": [{"src": "assets/img/...", "alt": "..."}]
     g = t.get('galeri') or []
@@ -623,7 +631,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
     govde = f'''<!-- tur id: {t['id']} · eski adres: {e(t.get('eskiAdres', ''))} · teyit: {e(t.get('teyit', ''))} -->
 <section class="tur-kapak" data-durak data-giris data-kalkis="{e(t.get('baslangic') or '')}" data-gorsel="{e(t.get('gorsel') or '')}">{'' if t.get('kapakFoto') is False else f'<img src="{kok}{e(t["gorsel"])}" alt="" width="1100" height="620">'}<div class="wrap">
 <nav class="kirinti" aria-label="Sayfa yolu"><a href="{kok}">Ana sayfa</a><span>/</span><a href="{kok}turlar/">Turlar</a><span>/</span><a href="{kok}turlar/{e(t['kategori'])}/">{e(kat_ad)}</a></nav>
-<h1>{e(t['ad'])}</h1><div class="rozetler">{rozetler}</div></div></section>
+<h1>{e(t['ad'])}</h1><div class="rozetler">{rozetler}</div>{one_cikanlar_html(t)}</div></section>
 <div class="wrap tur-duzen"><div>
 <section class="kutu bolum-ic"><h2>Tur bilgileri</h2><dl class="ozet">{''.join(ozet)}</dl></section>
 <section class="kutu bolum-ic harita-kutu" data-tur-harita data-guzergah="{e(t.get('guzergah') or '')}" hidden><h2>Rota haritası</h2><p class="harita-not">Şehir etiketine dokunun; programın o günü açılsın.</p><div class="harita-sahne"><canvas aria-hidden="true"></canvas><div class="etiketler"></div></div></section>
