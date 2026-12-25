@@ -42,6 +42,20 @@ def tur_ld(site, t, aktif, aciklama, asil_slug):
     return _script(d)
 
 
+def yol_ld(site, adimlar):
+    """Sayfa yolu (schema.org BreadcrumbList), sayfadaki 'Ana sayfa / Turlar / ...' satırının aynısı. adimlar: [(ad, yol)]."""
+    alan = site['alanAdi'].rstrip('/') + '/'
+    return _script({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': ad, 'item': alan + yol} for i, (ad, yol) in enumerate(adimlar, 1)]})
+
+
+def liste_ld(site, ad, ogeler):
+    """Sayfada listelenen turlar (schema.org ItemList). ogeler: [(tur adı, yol)], sayfadaki sırayla."""
+    alan = site['alanAdi'].rstrip('/') + '/'
+    return _script({'@context': 'https://schema.org', '@type': 'ItemList', 'name': ad, 'numberOfItems': len(ogeler), 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': n, 'url': alan + y} for i, (n, y) in enumerate(ogeler, 1)]})
+
+
 def numarali_sss(govde):
     """[(soru, cevap)]; numaralı soru başlığı yoksa boş liste."""
     duz = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()

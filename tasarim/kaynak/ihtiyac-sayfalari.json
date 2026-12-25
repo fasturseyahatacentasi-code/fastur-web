@@ -1,0 +1,58 @@
+{
+  "okul-tatili-turlari": {
+    "ad": "Okul Tatiline Denk Gelen Turlar",
+    "baslik": "Okul Tatili Turları 2027 · Yarıyıl ve Mart Ara Tatili",
+    "aciklama": "2027 yarıyıl tatili (25 Ocak – 5 Şubat) ve Mart ara tatiline (8 – 12 Mart) denk gelen turlar: gidişi ve dönüşü tatil içinde kalan tarihler. Program, tarih ve fiyatlar Fas Tur'da.",
+    "ozet": "Gidişi ve dönüşü okul tatili içinde kalan tur tarihlerimiz.",
+    "giris": [
+      "Millî Eğitim Bakanlığı'nın 2026-2027 çalışma takvimine göre yarıyıl tatili 25 Ocak – 5 Şubat 2027, ikinci dönem ara tatili 8 – 12 Mart 2027 tarihleri arasındadır.",
+      "Bu sayfada yalnız gidiş ve dönüş tarihi tatil içinde kalan turlar listelenir (tatilden önceki ve sonraki hafta sonları dahil). Yer durumu tarihe göre değişir; kesin bilgi için {talep:bize yazın}."
+    ],
+    "kriter": {
+      "tur": "tatil",
+      "donemler": [
+        {"ad": "Yarıyıl tatili · 25 Ocak – 5 Şubat 2027", "bas": "2027-01-23", "bit": "2027-02-07"},
+        {"ad": "İkinci dönem ara tatili · 8 – 12 Mart 2027", "bas": "2027-03-06", "bit": "2027-03-14"}
+      ]
+    },
+    "kaynak": {"ad": "MEB 2026-2027 eğitim öğretim yılı çalışma takvimi", "url": "https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-takvimi-aciklandi/haber/41057/tr"},
+    "sonTarih": "2027-03-14",
+    "not": "Tatil tarihleri MEB 13.06.2026 duyurusundan (2026/68 genelge); 25.12.2026'da kontrol edildi. sonTarih geçince sayfa noindex olur ve site haritasından çıkar."
+  },
+  "vizesiz-turlar": {
+    "ad": "Vizesiz Turlar",
+    "baslik": "Vizesiz Turlar 2027 · {ulkeler}",
+    "aciklama": "Vize gerektirmeyen tur programları: {ulkeler}. Sıradaki kalkış tarihleri, program ve fiyatlar Fas Tur'da.",
+    "ozet": "Türkiye Cumhuriyeti vatandaşları için vize gerektirmeyen ülkelere düzenlediğimiz turlar.",
+    "giris": [
+      "Aşağıdaki turların gittiği ülkeler için Türkiye Cumhuriyeti vatandaşlarından vize istenmez. Her turun vize bilgisi tur sayfasında da yazar.",
+      "Vize kuralları pasaport türüne göre farklılık gösterebilir ve zamanla değişebilir. Yola çıkmadan önce güncel durumu bizden ve resmî kaynaklardan teyit edin; pasaportunuzun geçerlilik süresini de kontrol edin.",
+      "Kartlarda her turun sıradaki kalkışı yazar. Diğer tarihler için {takvim:Tur Takvimi} sayfasına bakabilirsiniz."
+    ],
+    "kriter": {"tur": "vize", "deger": "Vizesiz"}
+  },
+  "kisa-turlar": {
+    "ad": "Kısa Turlar",
+    "baslik": "Kısa Turlar 2027 · {gunAraligi} Gün {ulkeler}",
+    "aciklama": "{gunAraligi} günlük kısa tur programları: {ulkeler}. Uzun izin ayırmadan katılabileceğiniz turların sıradaki tarihleri ve fiyatları Fas Tur'da.",
+    "ozet": "Uzun bir izin ayırmadan katılabileceğiniz {gunAraligi} günlük programlar.",
+    "giris": [
+      "Bu sayfada {gunAraligi} gün süren tur programlarımız yer alır.",
+      "Her turun kalkış günleri farklıdır; kartlarda sıradaki kalkış yazar. Diğer tarihler için {takvim:Tur Takvimi} sayfasına bakabilirsiniz."
+    ],
+    "kriter": {"tur": "gun", "enCok": 5}
+  },
+  "gruplara-ozel-fas-turu": {
+    "ad": "Gruplara Özel Fas Turu",
+    "baslik": "Gruplara Özel Fas Turu · 20 Kişi ve Üzeri Gruplar",
+    "aciklama": "Dernek, şirket ya da arkadaş grubunuzla Fas: {tur} programı {gun} gün, {guzergah}. Fiyatlar 20 kişi ve üzeri gruplar içindir. Bilgi için WhatsApp ve talep formu.",
+    "ozet": "Dernek, şirket ya da arkadaş grubunuzla Fas'a gitmek için.",
+    "giris": [
+      "{tur:Fas'ın Renkleri} programımızın fiyatları 20 kişi ve üzeri gruplar içindir; daha küçük gruplar için ayrıca fiyat verilir.",
+      "Program {gun:Fas'ın Renkleri} gündür. Güzergâh: {guzergah}. Kalkış: {tekrar}.",
+      "Grubunuzun kişi sayısını ve düşündüğünüz tarihi yazın; size dönüş yapalım."
+    ],
+    "kriter": {"tur": "ad", "ad": "Fas'ın Renkleri", "notIcermeli": "20 kişi ve üzeri gruplar içindir"},
+    "whatsappMetni": "Merhaba, 20 kişi ve üzeri grubumuz için Fas turu hakkında bilgi almak istiyorum."
+  }
+}

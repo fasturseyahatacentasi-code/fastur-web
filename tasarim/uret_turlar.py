@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from basliklar import tur_basligi, kategori_basligi   # arama başlıkları: yıl + gün + şehirler (15.12.2026)
 import yapisal                                        # TouristTrip işaretlemesi (16.12.2026)
 import kategori_metin                                 # kategori giriş metni + SSS (kaynak/kategori-metin.json)
+import ihtiyac                                        # ihtiyaca göre tur sayfaları (kaynak/ihtiyac-sayfalari.json, 25.12.2026)
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'docs'))
 BUGUN = datetime.date.today().isoformat()
@@ -648,8 +649,16 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 {dh}
 </div>{yan}</div>
 {benzer_html}'''
-    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']),
+    yol_ld = yapisal.yol_ld(S, [('Ana sayfa', ''), ('Turlar', 'turlar/'), (kat_ad, f'turlar/{t["kategori"]}/'), (t['ad'], f'tur/{asil_slug or t["slug"]}/')])   # 25.12.2026
+    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']) + yol_ld,
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
+
+
+def kat_ld(S, k, ts, ASIL):
+    """Kategori sayfası: sayfa yolu + listelenen turlar (asıl sayfa adresleri, sayfadaki sırayla). 25.12.2026"""
+    ld = yapisal.yol_ld(S, [('Ana sayfa', ''), ('Turlar', 'turlar/'), (k['ad'], f'turlar/{k["slug"]}/')])
+    ogeler = list(dict.fromkeys((t['ad'], f'tur/{ASIL[t["slug"]]}/') for t in yakin_sira(ts)))
+    return ld + (yapisal.liste_ld(S, f'{k["ad"]} turları', ogeler) if ogeler else '')
 
 
 # ---------------------------------------------------------------- ana akış
@@ -696,10 +705,12 @@ def main():
         if t.get('aktif') and (t.get('bitis') or '9999') < BUGUN:
             uyarilar.append(f'Tur {t["id"]} aktif:true ama bitiş tarihi geçmiş ({t["bitis"]}); sitede güncel gösterilmez.')
 
+    ASIL = asil_sayfalar(V)
+
     # tüm turlar
     toplam = len(V['turlar'])
     govde = sayfa_ust('Turlar', ('Umre, ' if not gizli_kat(V) else '') + 'Fas, Mısır, Avrupa, Asya ve daha fazlası. Tur kartına tıklayın, programı inceleyin, talebinizi bırakın.', [('Turlar', None)], '../') \
-        + liste_govde(V, V['turlar'], '../')
+        + ihtiyac.kopru('../', BUGUN) + liste_govde(V, V['turlar'], '../')
     yaz('turlar/index.html', kabuk(V, 'Turlar', f'Fas Tur tur kataloğu: {"Umre, " if not gizli_kat(V) else ""}Fas, Mısır, Avrupa, Orta ve Uzak Asya, Cruise ve yurtiçi turlar. {toplam} tur programı.', '../', 'turlar/', govde, sayfa='turlar'))
 
     # kategoriler
@@ -714,10 +725,17 @@ def main():
                  f'Yeni programlar için bizi arayın ya da <a href="../../talep/">talep formunu</a> doldurun.<br><br><a class="btn btn-hat" href="../">Tüm turlara dön</a></div></div>')
         yaz(f'turlar/{k["slug"]}/index.html', kabuk(
             V, kategori_basligi(k['ad'], ts, aktif_mi), kategori_metin.aciklama(k['slug'], ts, aktif_mi) or f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.','../../', f'turlar/{k["slug"]}/',
-            (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g) + kategori_metin.govde(k['slug'], ts, aktif_mi, '../../'), sayfa='turlar', ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi),noindex=k['slug'] in gizli_kat(V)))
+            (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g) + kategori_metin.govde(k['slug'], ts, aktif_mi, '../../'), sayfa='turlar',
+            ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi) + kat_ld(S, k, ts, ASIL), noindex=k['slug'] in gizli_kat(V)))
+
+    # ihtiyaca göre sayfalar (25.12.2026): /turlar/<slug>/; kategori adresiyle çakışmasın
+    for slug in ihtiyac.SAYFALAR:
+        if slug in kats:
+            raise SystemExit(f'ihtiyac-sayfalari.json: "{slug}" bir kategori adresiyle aynı; başka ad seçin.')
+        b, a, g, h, ni = ihtiyac.sayfa(V, slug, sys.modules[__name__], ASIL, BUGUN)
+        yaz(f'turlar/{slug}/index.html', kabuk(V, b, a, '../../', f'turlar/{slug}/', g, sayfa='turlar', ek_head=h, noindex=ni))
 
     # tur detayları
-    ASIL = asil_sayfalar(V)
     for t in V['turlar']:
         yaz(f'tur/{t["slug"]}/index.html', detay_sayfasi(V, t, kats, '../../', ASIL[t['slug']]))
 
@@ -747,7 +765,7 @@ def main():
     yaz('tur-takvimi/index.html', kabuk(V, 'Tur Takvimi', 'Fas Tur tur takvimi: tüm kalkışlar tarih sırasıyla; gidiş, dönüş, süre, fiyat ve durum.', '../', 'tur-takvimi/',
         sayfa_ust('Tur Takvimi', 'Tüm kalkışlar tarih sırasıyla. Bir tura tıklayın, programı inceleyin; yer durumu için bize ulaşın.', [('Tur takvimi', None)], '../', 'hero-fas.jpg') + TAKVIM_HTML.replace('<tr><td colspan="7" class="tk-bos">Takvim yükleniyor…</td></tr>', takvim_govde(V, '../')),
         sayfa='takvim', ek_script='<script defer src="../assets/js/takvim.js"></script>\n'))
-    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + [f'tur/{s}/' for s in dict.fromkeys(ASIL[t['slug']] for t in V['turlar'])] \
+    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + ihtiyac.adresler(BUGUN) + [f'tur/{s}/' for s in dict.fromkeys(ASIL[t['slug']] for t in V['turlar'])] \
         + V.get('sabitSayfalar', []) + [f'haberler/{h["slug"]}/' for h in V.get('haberler', [])]
     YZF = V.get('yzFilm') or {}
     if YZF.get('yayinda') and YZF.get('indeksle'):   # Hill ve Aşçı Oğuz sayfaları Google'a açık (Hilal Hanım 28.11.2026)
