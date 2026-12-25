@@ -440,7 +440,7 @@ def yz_fragman(f, kk='../'):
 
 if YZ.get('karakterler'):
     kartlar = ''.join(f'<a class="yz-afis" href="{k["id"]}/">{yz_afis(k, "../")}</a>' for k in YZ['karakterler'])
-    fr_html, fr_ld = yz_fragman(YZ.get('fragman'))
+    fr_html, fr_ld = ('', '')   # 25.12.2026 Hilal Hanım: fragman kaldırıldı, sayfa doğrudan Hill ve Oğuz ile açılır (geri açmak: yz_fragman(YZ.get('fragman')))
     yaz('yz-film/index.html', ut.kabuk(V, YZ_AD, YZ.get('aciklama', ''), '../', 'yz-film/',
         sp(YZ_AD, YZ.get('aciklama', ''), [(YZ_AD, None)], '../') + f'<div class="wrap">{fr_html}<div class="yz-izgara">{kartlar}</div></div><div style="height:56px"></div>',
         sayfa='yz-film', noindex=not YZ.get('indeksle'), ek_head=fr_ld))
