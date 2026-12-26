@@ -27,9 +27,9 @@ User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
 Disallow: /assets/img/
 Disallow: /assets/video/
+Allow: /
 
 # Yapay zekâ eğitim / içerik toplama botları
 User-agent: GPTBot
