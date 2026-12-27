@@ -18,6 +18,8 @@ def _doldur(metin, turlar, aktif_mi, kok=None):
     """kok verilirse HTML (bağlantılı), verilmezse düz yazı döner."""
     def bul(ad):
         ak = sorted((t for t in turlar if t['ad'] == ad and aktif_mi(t)), key=lambda t: t.get('baslangic') or '')
+        if not ak:   # tarihi olmayan, talep toplanan tur da geçerli (27.12.2026, Vietnam)
+            ak = [t for t in turlar if t['ad'] == ad and t.get('talepToplaniyor')]
         if not ak:
             raise SystemExit(f'kategori-metin.json: "{ad}" adlı güncel tur yok; metni güncelleyin.')
         return ak[0]
@@ -31,6 +33,11 @@ def _doldur(metin, turlar, aktif_mi, kok=None):
         yol = {'takvim': 'tur-takvimi/', 'talep': 'talep/'}.get(tur) or f'tur/{bul(deger)["slug"]}/'
         return f'<a href="{kok}{yol}">{html.escape(deger)}</a>'
     return re.sub(r'\{(gun|tur|takvim|talep):([^}]+)\}', yerine, html.escape(metin) if kok is not None else metin)
+
+
+def seo_baslik(slug):
+    """Google'da görünen başlık (isteğe bağlı "seoBaslik"); yoksa None."""
+    return (METINLER.get(slug) or {}).get('seoBaslik')
 
 
 def aciklama(slug, turlar, aktif_mi):

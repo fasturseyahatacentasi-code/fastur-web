@@ -244,7 +244,7 @@ for h in haberler:
     body=f'''{sp(h['baslik'],'',[('Haberler','../'),(h['baslik'],None)],'../../')}
 <div class="dar"><div class="haber-kapak"><img src="../../{h['gorsel']}" alt="{html.escape(h['baslik'])}" width="1100" height="550"></div>
 <div class="metin makale"><div class="meta-satir">{ut.tarih_tr(h['tarih'])} · {html.escape(h['yazar'])}</div>{govde}
-<p style="margin-top:2em"><a class="btn btn-ana" href="../../talep/">Bu rota için bilgi alın</a></p></div></div>
+<p style="margin-top:2em">{f'<a class="btn btn-ana" href="../../tur/{h["tur"]}/">Tur programını inceleyin</a> ' if h.get('tur') else ''}<a class="btn {'btn-hat' if h.get('tur') else 'btn-ana'}" href="../../talep/">Bu rota için bilgi alın</a></p></div></div>
 <section class="bolum kum"><div class="wrap"><h2>Diğer yazılar</h2><div class="izgara g3">{''.join(haber_kart(x,'../../') for x in diger)}</div></div></section>'''
     # seoBaslik/seoAciklama: yalnız Google'da görünen başlık/açıklama; sayfadaki başlık (h1) ve kart özeti değişmez (24.12.2026)
     yaz(f'haberler/{h["slug"]}/index.html',ut.kabuk(V,h.get('seoBaslik') or h['baslik'],h.get('seoAciklama') or h['ozet'] or h['baslik'],'../../',f'haberler/{h["slug"]}/',body,sayfa='haberler',og_gorsel=h['gorsel'],ek_head=yazi_ld(h,govde)))

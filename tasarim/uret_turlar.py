@@ -221,6 +221,38 @@ def alt_bilgi_ham(V, kok):
 
 
 _OG_BOYUT = {}
+def _resim_olcu(yol):
+    """JPEG/PNG/WEBP türü ve ölçüsü, kütüphanesiz. Döner: (mime, genişlik, yükseklik); tanınmazsa hata."""
+    import struct
+    b = open(yol, 'rb').read()
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        w, h = struct.unpack('>II', b[16:24])
+        return 'image/png', w, h
+    if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+        if b[12:16] == b'VP8X':
+            return 'image/webp', 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+        if b[12:16] == b'VP8 ':
+            w, h = struct.unpack('<HH', b[26:30])
+            return 'image/webp', w & 0x3fff, h & 0x3fff
+        if b[12:16] == b'VP8L':
+            v = int.from_bytes(b[21:25], 'little')
+            return 'image/webp', (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b):
+            while b[i] == 0xff:
+                i += 1
+            m = b[i]; i += 1
+            if m in (0xd8, 0x01) or 0xd0 <= m <= 0xd7:
+                continue
+            n = struct.unpack('>H', b[i:i + 2])[0]
+            if m in (0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf):
+                h, w = struct.unpack('>HH', b[i + 3:i + 7])
+                return 'image/jpeg', w, h
+            i += n
+    raise ValueError('tanınmayan resim')
+
+
 def og_boyut_etiketi(rel):
     """21.12.2026 (Hilal Hanım onayı): WhatsApp/Instagram bağlantı önizlemesi net çıksın diye paylaşım görselinin
     tür ve boyut etiketleri. Görsel okunamazsa boş döner (sayfa yine üretilir)."""
@@ -235,6 +267,12 @@ def og_boyut_etiketi(rel):
                  f'\n<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">'
         except Exception:
             ek = ''
+        if not ek:   # PIL yüklenemezse (27.12.2026: Windows uygulama denetimi PIL DLL'ini engelledi) kütüphanesiz oku
+            try:
+                tur, w, h = _resim_olcu(os.path.join(KOK, rel))
+                ek = f'\n<meta property="og:image:type" content="{tur}">\n<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">'
+            except Exception:
+                ek = ''
         _OG_BOYUT[rel] = ek
     return _OG_BOYUT[rel]
 
@@ -362,7 +400,7 @@ def tur_karti(t, kat_ad, kok):
     rota = f'<div class="rota">{e(t["guzergah"])}</div>' if t.get('guzergah') else ''
     gun = f'<span>{t["gun"]} gün</span>' if t.get('gun') else ''
     vize = f'<span>{e(t["vize"])}</span>' if t.get('vize') else ''
-    return f'''<article class="kart" data-ad="{e((t['ad'] + ' ' + (t.get('guzergah') or '')).lower())}" data-kat="{e(t['kategori'])}" data-vize="{e((t.get('vize') or '').lower())}" data-gun="{t.get('gun') or 0}" data-aktif="{1 if aktif else 0}" data-tarih="{e(t.get('baslangic') or '')}">
+    return f'''<article class="kart" data-ad="{e((t['ad'] + ' ' + (t.get('guzergah') or '')).lower())}" data-kat="{e(' '.join([t['kategori']] + (t.get('ekKategoriler') or [])))}" data-vize="{e((t.get('vize') or '').lower())}" data-gun="{t.get('gun') or 0}" data-aktif="{1 if aktif else 0}" data-tarih="{e(t.get('baslangic') or '')}">
 <div class="gorsel"><img src="{kok}{e(t['gorsel'])}" alt="{e(t['ad'])}" loading="lazy" width="440" height="275"><span class="serit-etiket">{e(kat_ad)}</span>{rozet}</div>
 <div class="ic">
 <h3><a href="{kok}tur/{e(t['slug'])}/">{e(t['ad'])}</a></h3>
@@ -531,6 +569,18 @@ def galeri_html(t, kok):
     return f'<section class="kutu bolum-ic tur-galeri"><h2>Fotoğraflar</h2><div class="galeri-izgara">{ogeler}</div></section>'
 
 
+def rehber_yazi_html(V, t, kok):
+    """Tur sayfasından ilgili gezi yazısına bağlantı (27.12.2026). veri.js tur kaydında "rehberYazi": "<haber slug>"."""
+    slug = t.get('rehberYazi')
+    if not slug:
+        return ''
+    h = next((x for x in V.get('haberler') or [] if x['slug'] == slug), None)
+    if not h:
+        raise SystemExit(f'Tur {t["id"]}: rehberYazi "{slug}" adlı yazı veri.js haberler içinde yok.')
+    return (f'<section class="kutu bolum-ic"><h2>Bu rotanın gezi rehberi</h2>'
+            f'<p><a href="{kok}haberler/{e(slug)}/">{e(h["baslik"])}</a></p></section>')
+
+
 def asil_sayfalar(V):
     """12.12.2026 (Hilal Hanım onayı, SEO): aynı turun her tarihi ayrı sayfa; programı aynı olan tarihler
     tek bir 'asıl sayfa'ya canonical ile bağlanır, site haritasında yalnız asıl sayfa olur. Asıl sayfa:
@@ -646,7 +696,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 {fiyatlar}
 <section class="bolum-ic program"><h2>Tur programı</h2><p data-program-notu hidden class="harita-not"></p>{program_html(t.get('program'))}</section>
 {galeri_html(t, kok)}
-{dh}
+{dh}{rehber_yazi_html(V, t, kok)}
 </div>{yan}</div>
 {benzer_html}'''
     yol_ld = yapisal.yol_ld(S, [('Ana sayfa', ''), ('Turlar', 'turlar/'), (kat_ad, f'turlar/{t["kategori"]}/'), (t['ad'], f'tur/{asil_slug or t["slug"]}/')])   # 25.12.2026
@@ -715,7 +765,8 @@ def main():
 
     # kategoriler
     for k in V['kategoriler']:
-        ts = [t for t in V['turlar'] if t['kategori'] == k['slug']]
+        # ekKategoriler (27.12.2026): çok ülkeli tur diğer ülke sayfalarında da listelenir (ör. Vietnam turu → Kamboçya, Laos, Tayland)
+        ts = [t for t in V['turlar'] if t['kategori'] == k['slug'] or k['slug'] in (t.get('ekKategoriler') or [])]
         if ts and k['slug'] == 'fas':
             g = None
         elif ts:
@@ -724,7 +775,7 @@ def main():
             g = (f'<div class="wrap"><div class="bos" style="margin:40px 0 64px"><strong>Bu kategoride şu an yayında tur yok.</strong><br>'
                  f'Yeni programlar için bizi arayın ya da <a href="../../talep/">talep formunu</a> doldurun.<br><br><a class="btn btn-hat" href="../">Tüm turlara dön</a></div></div>')
         yaz(f'turlar/{k["slug"]}/index.html', kabuk(
-            V, kategori_basligi(k['ad'], ts, aktif_mi), kategori_metin.aciklama(k['slug'], ts, aktif_mi) or f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.','../../', f'turlar/{k["slug"]}/',
+            V, kategori_metin.seo_baslik(k['slug']) or kategori_basligi(k['ad'], ts, aktif_mi), kategori_metin.aciklama(k['slug'], ts, aktif_mi) or f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.','../../', f'turlar/{k["slug"]}/',
             (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g) + kategori_metin.govde(k['slug'], ts, aktif_mi, '../../'), sayfa='turlar',
             ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi) + kat_ld(S, k, ts, ASIL), noindex=k['slug'] in gizli_kat(V)))
 

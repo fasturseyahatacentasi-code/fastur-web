@@ -168,7 +168,7 @@
       var uygun = kartlar.filter(function (c) {
         var d = c.dataset;
         if (q && d.ad.indexOf(q) < 0) return false;
-        if (k && d.kat !== k) return false;
+        if (k && (' ' + d.kat + ' ').indexOf(' ' + k + ' ') < 0) return false;   /* data-kat birden çok kategori olabilir (ekKategoriler, 27.12.2026) */
         if (v && d.vize !== v) return false;
         if (gm && (Number(d.gun) < gm[0] || Number(d.gun) > gm[1])) return false;
         if (a && d.aktif !== '1') return false;
@@ -195,7 +195,7 @@
     /* 18.11.2026 Hilal Hanım: ülke sayfasında (yalnız o ülkenin kartları var) başka kategori seçilince "tur bulunamadı" yerine o kategorinin sayfasına git */
     f.elements.k.addEventListener('change', function () {
       var k2 = f.elements.k.value;
-      var varMi = !k2 || kartlar.some(function (c) { return c.dataset.kat === k2; });
+      var varMi = !k2 || kartlar.some(function (c) { return (' ' + c.dataset.kat + ' ').indexOf(' ' + k2 + ' ') >= 0; });
       if (varMi && (k2 || kartlar.length > 0) && !(k2 === '' && /\/turlar\/[^\/]+\/?$/.test(location.pathname))) return;
       var kok = document.body.getAttribute('data-kok') || './';
       location.href = kok + 'turlar/' + (k2 ? k2 + '/' : '');

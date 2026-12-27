@@ -11,11 +11,59 @@
     ],
     "sssBaslik": "Fas turları hakkında sık sorulanlar",
     "sss": [
-      ["Fas turu için vize gerekiyor mu?", "Hayır. Türkiye Cumhuriyeti vatandaşları Fas'a turistik seyahatlerde 90 güne kadar vizesiz girer. Fas ve İspanya Endülüs turunda İspanya için Schengen vizesi gerekir; yeşil pasaport sahiplerinden istenmez."],
-      ["Fas turları kaç gün sürüyor?", "Fas'ın Renkleri {gun:Fas'ın Renkleri} gün, Büyük Fas Turu {gun:Büyük Fas Turu} gün, Fas ve İspanya Endülüs Turu {gun:Fas ve İspanya Endülüs Turu} gündür."],
-      ["Turlarda hangi şehirler geziliyor?", "Kazablanka, Rabat ve Marakeş üç turda da vardır. Fes, Fas'ın Renkleri ve Büyük Fas turlarındadır. Meknes yalnız Fas'ın Renkleri, Şafşavan yalnız Büyük Fas turundadır. Endülüs turunda Sevilla, Kurtuba ve Gırnata da gezilir."],
-      ["Tur fiyatına neler dahil?", "Üç turda da gidiş-dönüş uçak bileti, otel konaklaması, kahvaltı ve akşam yemekleri, havalimanı transferleri, Türkçe rehberlik ve seyahat sigortası fiyata dahildir. Öğle yemekleri, içecekler ve yurt dışı çıkış harcı dahil değildir. Ayrıntılı liste her turun kendi sayfasındadır."],
-      ["Fas'a ne zaman gidilir?", "Gezmek için en uygun dönemler mart–mayıs ve eylül–kasım aylarıdır. Yazın sıcaklık çok yüksek olabilir. Fas'ın Renkleri her hafta perşembe kalkar; diğer turların tarihleri tur takvimindedir."]
+      [
+        "Fas turu için vize gerekiyor mu?",
+        "Hayır. Türkiye Cumhuriyeti vatandaşları Fas'a turistik seyahatlerde 90 güne kadar vizesiz girer. Fas ve İspanya Endülüs turunda İspanya için Schengen vizesi gerekir; yeşil pasaport sahiplerinden istenmez."
+      ],
+      [
+        "Fas turları kaç gün sürüyor?",
+        "Fas'ın Renkleri {gun:Fas'ın Renkleri} gün, Büyük Fas Turu {gun:Büyük Fas Turu} gün, Fas ve İspanya Endülüs Turu {gun:Fas ve İspanya Endülüs Turu} gündür."
+      ],
+      [
+        "Turlarda hangi şehirler geziliyor?",
+        "Kazablanka, Rabat ve Marakeş üç turda da vardır. Fes, Fas'ın Renkleri ve Büyük Fas turlarındadır. Meknes yalnız Fas'ın Renkleri, Şafşavan yalnız Büyük Fas turundadır. Endülüs turunda Sevilla, Kurtuba ve Gırnata da gezilir."
+      ],
+      [
+        "Tur fiyatına neler dahil?",
+        "Üç turda da gidiş-dönüş uçak bileti, otel konaklaması, kahvaltı ve akşam yemekleri, havalimanı transferleri, Türkçe rehberlik ve seyahat sigortası fiyata dahildir. Öğle yemekleri, içecekler ve yurt dışı çıkış harcı dahil değildir. Ayrıntılı liste her turun kendi sayfasındadır."
+      ],
+      [
+        "Fas'a ne zaman gidilir?",
+        "Gezmek için en uygun dönemler mart–mayıs ve eylül–kasım aylarıdır. Yazın sıcaklık çok yüksek olabilir. Fas'ın Renkleri her hafta perşembe kalkar; diğer turların tarihleri tur takvimindedir."
+      ]
+    ]
+  },
+  "vietnam": {
+    "seoBaslik": "Vietnam Turları · 11 Gün Vietnam, Kamboçya, Laos, Tayland",
+    "aciklama": "Vietnam, Kamboçya, Laos ve Tayland'ı 11 günde gezen tur: Hanoi, Ha Long cruise, Saigon, Angkor Wat, Luang Prabang, Bangkok. Türkçe rehber. Yeni dönem için tarih isteği bırakın.",
+    "baslik": "Vietnam, Kamboçya, Laos ve Tayland: 11 günde 4 ülke",
+    "giris": [
+      "{tur:Vietnam, Kamboçya, Laos, Tayland Turu} {gun:Vietnam, Kamboçya, Laos, Tayland Turu} günlük bir Hindiçin rotasıdır. Durakları Hanoi, Ha Long Körfezi, Ho Chi Minh (Saigon), Kamboçya'da Siem Reap ve Angkor Wat, Laos'ta Luang Prabang ve Tayland'da Bangkok'tur.",
+      "Ha Long Körfezi'nde bir gece cruise gemisinde konaklanır. Mekong Deltası tekne turu, Cu Chi Tünelleri, Angkor Thom, Ta Prohm ve Tonle Sap Gölü programdadır. Uçuşlar THY ve yerel havayollarıyla yapılır, rehberlik Türkçedir.",
+      "Yeni dönem tarihleri planlanıyor. Gitmek istediğiniz dönemi {talep:tarih isteği formundan} ya da WhatsApp'tan yazın."
+    ],
+    "sssBaslik": "Vietnam turu hakkında sık sorulanlar",
+    "sss": [
+      [
+        "Vietnam turu kaç gün?",
+        "{gun:Vietnam, Kamboçya, Laos, Tayland Turu} gün, 10 gece, 4 ülke. 8 gece otelde, 1 gece Ha Long Körfezi'nde cruise gemisinde konaklanır."
+      ],
+      [
+        "Vietnam turu için vize gerekiyor mu?",
+        "Vietnam için e-vize, Kamboçya için kapıda vize (35 $), Laos için kapıda vize (40 $) gerekir. Vize ücretleri tur fiyatına dahil değildir. Yeşil pasaporta Vietnam ve Kamboçya vizesi gerekmez, Laos vizesi gerekir. Güncel vize kuralını yola çıkmadan teyit edin."
+      ],
+      [
+        "Vietnam turunda hangi şehirler geziliyor?",
+        "Hanoi, Ha Long Bay, Ho Chi Minh (Saigon), Siem Reap, Luang Prabang ve Bangkok."
+      ],
+      [
+        "Vietnam turunun fiyatına neler dahil?",
+        "Bütün uçuşlar, 9 gece konaklama, 9 kahvaltı, 2 öğle ve 8 akşam yemeği, programdaki giriş ücretleri ve transferler, Türkçe rehberlik ve seyahat sigortası."
+      ],
+      [
+        "Vietnam turu ne zaman?",
+        "Yeni dönem tarihleri planlanıyor. {talep:Tarih isteğinizi bırakırsanız} tarihler belli olunca size dönüş yapılır."
+      ]
     ]
   }
 }

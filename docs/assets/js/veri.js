@@ -95,7 +95,7 @@ window.FT = {
     {"slug": "petra-wadi-rum-urdun-gezi-rehberi", "baslik": "Petra ve Wadi Rum: Ürdün Gezi Rehberi", "tarih": "2026-11-14", "yazar": "Fas Tur", "gorsel": "assets/img/turlar/urdun-petra.jpg", "ozet": "Kayaya oyulmuş şehir Petra, kızıl çöl Wadi Rum, Lut Gölü ve Ceraş: Ürdün turunun başlıca durakları ve bilmeniz gerekenler.", "govdeDosya": "petra-wadi-rum-urdun-gezi-rehberi.html"},
     {"slug": "nil-nehri-cruise-rehberi-luksor-aswan", "baslik": "Nil Nehri Cruise Rehberi: Luksor'dan Aswan'a Antik Mısır", "tarih": "2026-11-14", "yazar": "Fas Tur", "gorsel": "assets/img/turlar/misir-nil.jpg", "ozet": "Gize Piramitleri, Karnak, Krallar Vadisi, Edfu, Kom Ombo ve Aswan: Nil cruise ile Büyük Mısır turunda görülecek yerler.", "govdeDosya": "nil-nehri-cruise-rehberi-luksor-aswan.html"},
     {"slug": "hindistan-altin-ucgen-delhi-agra-jaipur", "baslik": "Hindistan Altın Üçgen Rehberi: Delhi, Agra ve Jaipur", "tarih": "2026-11-14", "yazar": "Fas Tur", "gorsel": "assets/img/turlar/hindistan-tac-mahal.jpg", "ozet": "Tac Mahal, Agra Kalesi, Fatehpur Sikri, Pembe Şehir Jaipur ve Delhi: Hindistan turunun başlıca durakları ve pratik bilgiler.", "govdeDosya": "hindistan-altin-ucgen-delhi-agra-jaipur.html"},
-    {"slug": "hindicin-rotasi-vietnam-kambocya-laos-tayland", "baslik": "Hindiçin Rotası: Vietnam, Kamboçya, Laos ve Tayland Gezi Rehberi", "tarih": "2026-11-14", "yazar": "Fas Tur", "gorsel": "assets/img/turlar/vietnam-ha-long.jpg", "ozet": "Ha Long Körfezi, Angkor Wat, Luang Prabang ve Bangkok: dört ülkeyi kapsayan Hindiçin turunun başlıca durakları.", "govdeDosya": "hindicin-rotasi-vietnam-kambocya-laos-tayland.html"}
+    {"slug": "hindicin-rotasi-vietnam-kambocya-laos-tayland", "baslik": "Hindiçin Rotası: Vietnam, Kamboçya, Laos ve Tayland Gezi Rehberi", "tarih": "2026-11-14", "yazar": "Fas Tur", "gorsel": "assets/img/turlar/vietnam-ha-long.jpg", "ozet": "Ha Long Körfezi, Angkor Wat, Luang Prabang ve Bangkok: dört ülkeyi kapsayan Hindiçin turunun başlıca durakları.", "govdeDosya": "hindicin-rotasi-vietnam-kambocya-laos-tayland.html", "tur": "vietnam-kambocya-laos-tayland-turu-105"}
   ],
   "rehber": {"ad": "[?]", "unvan": "[?]", "not": "Ad ve unvan firmadan gelince yazılır. [?] iken sitede ad gösterilmez, \"Yol arkadaşınız\" yazar."},
   "hikaye": [
@@ -562,6 +562,8 @@ window.FT = {
       "talepToplaniyor": true,
       "ad": "Vietnam, Kamboçya, Laos, Tayland Turu",
       "kategori": "vietnam",
+      "ekKategoriler": ["kambocya", "laos", "tayland"],
+      "rehberYazi": "hindicin-rotasi-vietnam-kambocya-laos-tayland",
       "baslangic": "2026-12-03",
       "bitis": "2026-12-13",
       "gun": 11,
