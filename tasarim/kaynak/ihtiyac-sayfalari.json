@@ -2,7 +2,7 @@
   "okul-tatili-turlari": {
     "ad": "Okul Tatiline Denk Gelen Turlar",
     "baslik": "Okul Tatili Turları 2027 · Yarıyıl ve Mart Ara Tatili",
-    "aciklama": "2027 yarıyıl tatili (25 Ocak – 5 Şubat) ve Mart ara tatiline (8 – 12 Mart) denk gelen turlar: gidişi ve dönüşü tatil içinde kalan tarihler. Program, tarih ve fiyatlar Fas Tur'da.",
+    "aciklama": "Yarıyıl tatili (25 Ocak – 5 Şubat 2027) ve Mart ara tatiline (8 – 12 Mart) denk gelen turlar: gidiş ve dönüşü tatil içinde. Program, tarih ve fiyatlar.",
     "ozet": "Gidişi ve dönüşü okul tatili içinde kalan tur tarihlerimiz.",
     "giris": [
       "Millî Eğitim Bakanlığı'nın 2026-2027 çalışma takvimine göre yarıyıl tatili 25 Ocak – 5 Şubat 2027, ikinci dönem ara tatili 8 – 12 Mart 2027 tarihleri arasındadır.",
@@ -45,7 +45,7 @@
   "gruplara-ozel-fas-turu": {
     "ad": "Gruplara Özel Fas Turu",
     "baslik": "Gruplara Özel Fas Turu · 20 Kişi ve Üzeri Gruplar",
-    "aciklama": "Dernek, şirket ya da arkadaş grubunuzla Fas: {tur} programı {gun} gün, {guzergah}. Fiyatlar 20 kişi ve üzeri gruplar içindir. Bilgi için WhatsApp ve talep formu.",
+    "aciklama": "Dernek, şirket ya da arkadaş grubunuzla {gun} günlük Fas turu: Kazablanka, Fes, Marakeş. Fiyatlar 20 kişi ve üzeri gruplar içindir. Bilgi için yazın.",
     "ozet": "Dernek, şirket ya da arkadaş grubunuzla Fas'a gitmek için.",
     "giris": [
       "{tur:Fas'ın Renkleri} programımızın fiyatları 20 kişi ve üzeri gruplar içindir; daha küçük gruplar için ayrıca fiyat verilir.",

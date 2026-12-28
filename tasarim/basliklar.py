@@ -24,8 +24,12 @@ SEHIRLER = {
     'Bosna Hersek Turu': ['Saraybosna', 'Travnik', 'Mostar'],
     'Dubai ve Abu Dabi Turu': [],
     'Rusya Lapland Kuzey Işıkları Turu': ['Moskova', 'Murmansk'],
+    'Büyük Orta Avrupa Turu': ['Viyana', 'Prag'],
     'Büyük Özbekistan Turu': ['Buhara', 'Semerkand', 'Taşkent'],
 }
+
+# Uzun adlı turlar: tur sayfasının başlığında şehir yazılmaz, 60 karakteri aşmasın (Hilal Hanım onayı 28.12.2026)
+BASLIKTA_SEHIRSIZ = {'Tacikistan ve Özbekistan Turu', 'Rusya Lapland Kuzey Işıkları Turu'}
 
 
 def gun_sayisi(t):
@@ -62,7 +66,7 @@ def tur_basligi(t, aktif):
         ad += ' Turu'
     yil = t['baslangic'][:4] if aktif and t.get('baslangic') else ''
     g = gun_sayisi(t)
-    return _birlestir(ad, yil, f'{g} Gün' if g else '', sehirler(t))
+    return _birlestir(ad, yil, f'{g} Gün' if g else '', [] if t['ad'] in BASLIKTA_SEHIRSIZ else sehirler(t))
 
 
 def kategori_basligi(ad, turlar, aktif_mi):

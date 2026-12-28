@@ -667,6 +667,18 @@ def baslik_ekleri(V, ASIL):
 AYLAR_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 
+# Uzun güzergâhlı turlarda Google açıklamasına yazılacak şehirler (Hilal Hanım onayı 28.12.2026); güzergâhta olmayan şehir yazılmaz
+ACIKLAMA_SEHIR = {
+    'Büyük Orta Avrupa Turu': ['Budapeşte', 'Bratislava', 'Viyana', 'Prag', 'Berlin'],
+    'Fas ve İspanya Endülüs Turu': ['Marakeş', 'Tanca', 'Sevilla', 'Kurtuba', 'Gırnata'],
+    'Tacikistan ve Özbekistan Turu': ['Duşanbe', 'Tirmiz', 'Semerkand', 'Buhara', 'Taşkent'],
+    'Singapur, Malezya ve Bali Turu': ['Singapur', 'Melaka', 'Kuala Lumpur', 'Bali'],
+    'Hindistan Turu': ['Delhi', 'Jaipur', 'Agra', 'Fatehpur Sikri'],
+    'Büyük Mısır Turu (Nil Nehri Cruise Konaklamalı)': ['Kahire', 'Aswan', 'Luxor', 'Hurgada'],
+    'Vietnam, Kamboçya, Laos, Tayland Turu': ['Hanoi', 'Ha Long Bay', 'Siem Reap', 'Luang Prabang', 'Bangkok'],
+}
+
+
 def tur_aciklamasi(t, aktif, talep_topla, asil, S):
     """Google'da görünen açıklama (Hilal Hanım onayı 24.12.2026): ad + gün + güzergâh + kalkış bilgisi + WhatsApp.
     Kalkış bilgisi veri.js'ten gelir, elle yazılmaz."""
@@ -675,6 +687,9 @@ def tur_aciklamasi(t, aktif, talep_topla, asil, S):
     duraklar = [s.strip() for s in (t.get('guzergah') or '').split(',') if s.strip()]
     if len(duraklar) > 7:   # uzun güzergâhta ilk 5 durak + son durak
         duraklar = duraklar[:5] + duraklar[-1:]
+    kisa = t['ad'] in ACIKLAMA_SEHIR
+    if kisa:
+        duraklar = [s for s in ACIKLAMA_SEHIR[t['ad']] if s in (t.get('guzergah') or '')]
     rota = ', '.join(duraklar)
     cumle = [f'{bas}: {rota}.' if rota else f'{bas}.']
     if aktif and t.get('baslangic'):
@@ -683,11 +698,12 @@ def tur_aciklamasi(t, aktif, talep_topla, asil, S):
     elif aktif and t.get('tekrar'):
         cumle.append(re.sub(r'^Her hafta ', 'Her ', t['tekrar']) + ' kalkış.')
     elif talep_topla:
-        cumle.append('Yeni dönem planlanıyor, tarih isteğinizi bırakın.')
+        cumle.append('Tarih isteğinizi bırakın.' if kisa else 'Yeni dönem planlanıyor, tarih isteğinizi bırakın.')
     else:
         cumle.append('Yeni dönem tarihleri için bilgi alın.')
     tel = S.get('telefon2Goster') or S.get('telefonGoster') or ''
-    cumle.append(f'Program, tarih ve fiyatlar; WhatsApp {yerel_tel(tel)}.' if tel else 'Program, tarih ve fiyatlar.')
+    onek = '' if kisa and talep_topla and not aktif else 'Program ve fiyatlar; ' if kisa else 'Program, tarih ve fiyatlar; '
+    cumle.append(f'{onek}WhatsApp {yerel_tel(tel)}.' if tel else 'Program, tarih ve fiyatlar.')
     return ' '.join(cumle)[:300]
 
 
