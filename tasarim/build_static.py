@@ -457,7 +457,7 @@ if YZ.get('karakterler'):
                  f'{portal}<div class="yz-afis yz-afis-buyuk">{yz_afis(k, "../../", "h1")}</div></div>'
                  f'{yz_seri(k, "../../") if k.get("seriSayfada") else ""}<div class="yz-sayfa-alt">{alt_icerik}<p class="yz-not">Bu karakter ve videolar yapay zekâ ile üretilmiştir.</p></div>'
                  f'</div></section>')
-        yaz(f'yz-film/{k["id"]}/index.html', ut.kabuk(V, k.get('seoBaslik') or k['ad'], k['ad'] + ': ' + k.get('alt', ''), '../../',
+        yaz(f'yz-film/{k["id"]}/index.html', ut.kabuk(V, k.get('seoBaslik') or k['ad'], k.get('seoAciklama') or k['ad'] + ': ' + k.get('alt', ''), '../../',
             f'yz-film/{k["id"]}/', govde, sayfa='yz-film', noindex=not YZ.get('indeksle')))
 
 yaz('404.html',k404)
