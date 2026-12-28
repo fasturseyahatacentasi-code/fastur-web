@@ -126,6 +126,18 @@ def sayfa(V, slug, U, ASIL, bugun):
     return duz(tanim['baslik']), duz(tanim['aciklama'])[:300], govde, ek_head, bitti
 
 
+def ilgili(V, t, U, bugun):
+    """Turun yer aldığı ihtiyaç sayfaları: [(slug, ad)]. Tatil sayfasında turun kendi tarihi, diğerlerinde tur adı aranır. 28.12.2026"""
+    cik = []
+    for slug, tanim in SAYFALAR.items():
+        if _bitti(tanim, bugun):
+            continue
+        ts = [x for _, l in _sec(V, tanim, U) for x in l]
+        if any(x['id'] == t['id'] if tanim['kriter']['tur'] == 'tatil' else x['ad'] == t['ad'] for x in ts):
+            cik.append((slug, tanim['ad']))
+    return cik
+
+
 def adresler(bugun):
     """Site haritasına girecek ihtiyaç sayfaları (süresi geçen çıkar)."""
     return [f'turlar/{s}/' for s, t in SAYFALAR.items() if not _bitti(t, bugun)]

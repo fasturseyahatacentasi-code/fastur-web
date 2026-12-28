@@ -606,6 +606,29 @@ def rehber_yazi_html(V, t, kok):
             f'<p><a href="{kok}haberler/{e(slug)}/">{e(h["baslik"])}</a></p></section>')
 
 
+# Tur sayfasının altındaki "Bunlara da bakın" satırı (28.12.2026, SEO): gezi yazıları kategoriye / tur adına göre
+KAT_YAZI = {
+    'fas': ['fas-turu-hakkinda-en-cok-sorulan-20-soru', 'kazablanka-turu-tarih-kultur-gece-hayati', 'karaviyyin-universitesi-fes-in-ilmi-ve-kulturel-kalbi'],
+    'misir': ['nil-nehri-cruise-rehberi-luksor-aswan'], 'urdun': ['petra-wadi-rum-urdun-gezi-rehberi'],
+    'japonya': ['japonya-gezi-rehberi-sehirler-lezzetler-ve-tum-detaylar'], 'hindistan': ['hindistan-altin-ucgen-delhi-agra-jaipur'],
+    'bosna-hersek': ['saraybosna-mostar-gezi-rehberi'],
+}
+AD_YAZI = {'Fas ve İspanya Endülüs Turu': ['fas-turu-hakkinda-en-cok-sorulan-20-soru', 'cebelitarik-bogazi']}
+
+
+def bakin_html(V, t, kats, kok):
+    """İlgili kategori, ihtiyaç sayfası ve gezi yazısı bağlantıları."""
+    gizli = gizli_kat(V)
+    bag = [(f'turlar/{s}/', f'{kats[s]} Turları') for s in tur_katlari(t) if s in kats and s not in gizli]
+    bag += [(f'turlar/{s}/', ad) for s, ad in ihtiyac.ilgili(V, t, sys.modules[__name__], BUGUN)]
+    haber = {h['slug']: h['baslik'] for h in V.get('haberler') or []}
+    yazi = [(f'haberler/{s}/', haber[s]) for s in AD_YAZI.get(t['ad'], KAT_YAZI.get(t['kategori'], [])) if s in haber and s != t.get('rehberYazi')]
+    satir = lambda ad, l: (f'<div class="rozetler" style="margin:8px 0;align-items:center"><strong style="margin-right:4px">{ad}:</strong>'
+                           + ''.join(f'<a class="rozet" href="{kok}{u}">{e(a)}</a>' for u, a in l) + '</div>') if l else ''
+    ic = satir('Bunlara da bakın', bag) + satir('Gezi yazıları', yazi)
+    return f'<div class="wrap" style="padding-top:20px;padding-bottom:32px"><nav class="kutu" aria-label="İlgili sayfalar">{ic}</nav></div>' if ic else ''
+
+
 def asil_sayfalar(V):
     """12.12.2026 (Hilal Hanım onayı, SEO): aynı turun her tarihi ayrı sayfa; programı aynı olan tarihler
     tek bir 'asıl sayfa'ya canonical ile bağlanır, site haritasında yalnız asıl sayfa olur. Asıl sayfa:
@@ -741,7 +764,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None, baslik_eki=None):
 {galeri_html(t, kok)}
 {dh}{rehber_yazi_html(V, t, kok)}
 </div>{yan}</div>
-{benzer_html}'''
+{benzer_html}{bakin_html(V, t, kats, kok)}'''
     yol_ld = yapisal.yol_ld(S, [('Ana sayfa', ''), ('Turlar', 'turlar/'), (kat_ad, f'turlar/{t["kategori"]}/'), (t['ad'], f'tur/{asil_slug or t["slug"]}/')])   # 25.12.2026
     return kabuk(V, tur_basligi(t, aktif) + (f' · {baslik_eki}' if baslik_eki else ''), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']) + yol_ld,
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
