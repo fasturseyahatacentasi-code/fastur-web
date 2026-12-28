@@ -400,7 +400,7 @@ def tur_karti(t, kat_ad, kok):
     rota = f'<div class="rota">{e(t["guzergah"])}</div>' if t.get('guzergah') else ''
     gun = f'<span>{t["gun"]} gün</span>' if t.get('gun') else ''
     vize = f'<span>{e(t["vize"])}</span>' if t.get('vize') else ''
-    return f'''<article class="kart" data-ad="{e((t['ad'] + ' ' + (t.get('guzergah') or '')).lower())}" data-kat="{e(' '.join([t['kategori']] + (t.get('ekKategoriler') or [])))}" data-vize="{e((t.get('vize') or '').lower())}" data-gun="{t.get('gun') or 0}" data-aktif="{1 if aktif else 0}" data-tarih="{e(t.get('baslangic') or '')}">
+    return f'''<article class="kart" data-ad="{e((t['ad'] + ' ' + (t.get('guzergah') or '')).lower())}" data-kat="{e(' '.join(tur_katlari(t)))}" data-vize="{e((t.get('vize') or '').lower())}" data-gun="{t.get('gun') or 0}" data-aktif="{1 if aktif else 0}" data-tarih="{e(t.get('baslangic') or '')}">
 <div class="gorsel"><img src="{kok}{e(t['gorsel'])}" alt="{e(t['ad'])}" loading="lazy" width="440" height="275"><span class="serit-etiket">{e(kat_ad)}</span>{rozet}</div>
 <div class="ic">
 <h3><a href="{kok}tur/{e(t['slug'])}/">{e(t['ad'])}</a></h3>
@@ -411,6 +411,31 @@ def tur_karti(t, kat_ad, kok):
 
 
 # ---------------------------------------------------------------- turlar listesi / kategori
+# Üst / komşu kategoriler (Hilal Hanım onayı 28.12.2026, SEO): turun ülke kategorisi kıta sayfasında da listelenir.
+# Yalnız kategori SAYFASINI doldurur; menü ve ana sayfa turun kendi "kategori" alanına bakar, değişmez.
+UST_KATEGORI = {
+    'fas': ['afrika'], 'misir': ['afrika'], 'dubai': ['orta-dogu'], 'urdun': ['orta-dogu'],
+    'bosna-hersek': ['avrupa', 'balkan'], 'orta-avrupa': ['avrupa'],
+    'vietnam': ['orta-ve-uzak-asya'], 'hindistan': ['orta-ve-uzak-asya'], 'japonya': ['orta-ve-uzak-asya'],
+    'malezya': ['orta-ve-uzak-asya'], 'ozbekistan': ['orta-ve-uzak-asya'],
+}
+# Çok ülkeli turlar: tur adına göre, programda gerçekten gidilen ülkeler
+AD_KATEGORI = {
+    'Fas ve İspanya Endülüs Turu': ['ispanya'],
+    'Japonya & Güney Kore Turu': ['guney-kore'],
+    'Singapur, Malezya ve Bali Turu': ['bali'],
+}
+
+
+def tur_katlari(t):
+    """Turun listelendiği bütün kategoriler; ilki kendi kategorisi."""
+    return list(dict.fromkeys([t['kategori']] + (t.get('ekKategoriler') or []) + UST_KATEGORI.get(t['kategori'], []) + AD_KATEGORI.get(t['ad'], [])))
+
+
+def kat_turlari(V, slug):
+    return [t for t in V['turlar'] if slug in tur_katlari(t)]
+
+
 def yakin_sira(turlar):
     """18.11.2026 Hilal Hanım: tarihi yakın olan önce. Güncel turlar yakından uzağa, geçmiş (önceki dönem) programlar en sonda, en yeniden eskiye."""
     ak = sorted([t for t in turlar if aktif_mi(t)], key=lambda t: t.get('baslangic') or '')
@@ -598,6 +623,24 @@ def asil_sayfalar(V):
     return asil
 
 
+HAVAYOLU_KISA = {'Türk Hava Yolları': 'THY'}
+
+
+def baslik_ekleri(V, ASIL):
+    """Programı farklı iki asıl sayfanın arama başlığı aynıysa havayolu eklenir (ör. Dubai: THY / Air Arabia). 28.12.2026
+    Döner: {asıl slug: ek}. Havayolu ayırt etmiyorsa ek yazılmaz."""
+    gruplar = {}
+    for t in V['turlar']:
+        if ASIL[t['slug']] == t['slug']:
+            gruplar.setdefault(tur_basligi(t, aktif_mi(t)), []).append(t)
+    ek = {}
+    for ts in gruplar.values():
+        adlar = [', '.join(HAVAYOLU_KISA.get(h, h) for h in (t.get('havayolu') or [])) for t in ts]
+        if len(ts) > 1 and all(adlar) and len(set(adlar)) == len(ts):
+            ek.update({t['slug']: a for t, a in zip(ts, adlar)})
+    return ek
+
+
 AYLAR_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 
@@ -625,7 +668,7 @@ def tur_aciklamasi(t, aktif, talep_topla, asil, S):
     return ' '.join(cumle)[:300]
 
 
-def detay_sayfasi(V, t, kats, kok, asil_slug=None):
+def detay_sayfasi(V, t, kats, kok, asil_slug=None, baslik_eki=None):
     S = V['site']
     aktif = aktif_mi(t)
     kat_ad = kats.get(t['kategori'], '')
@@ -700,7 +743,7 @@ def detay_sayfasi(V, t, kats, kok, asil_slug=None):
 </div>{yan}</div>
 {benzer_html}'''
     yol_ld = yapisal.yol_ld(S, [('Ana sayfa', ''), ('Turlar', 'turlar/'), (kat_ad, f'turlar/{t["kategori"]}/'), (t['ad'], f'tur/{asil_slug or t["slug"]}/')])   # 25.12.2026
-    return kabuk(V, tur_basligi(t, aktif), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']) + yol_ld,
+    return kabuk(V, tur_basligi(t, aktif) + (f' · {baslik_eki}' if baslik_eki else ''), aciklama, kok, f'tur/{asil_slug or t["slug"]}/', govde, sayfa='tur', og_gorsel=t['gorsel'], ek_head=yapisal.tur_ld(S, t, aktif, aciklama, asil_slug or t['slug']) + yol_ld,
                  ek_script=f'<script src="{kok}assets/js/sehirler.js"></script>\n<script src="{kok}assets/img/harita/harita-dunya.js"></script>\n<script defer src="{kok}assets/js/tur-harita.js"></script>\n')
 
 
@@ -766,7 +809,7 @@ def main():
     # kategoriler
     for k in V['kategoriler']:
         # ekKategoriler (27.12.2026): çok ülkeli tur diğer ülke sayfalarında da listelenir (ör. Vietnam turu → Kamboçya, Laos, Tayland)
-        ts = [t for t in V['turlar'] if t['kategori'] == k['slug'] or k['slug'] in (t.get('ekKategoriler') or [])]
+        ts = kat_turlari(V, k['slug'])
         if ts and k['slug'] == 'fas':
             g = None
         elif ts:
@@ -777,7 +820,7 @@ def main():
         yaz(f'turlar/{k["slug"]}/index.html', kabuk(
             V, kategori_metin.seo_baslik(k['slug']) or kategori_basligi(k['ad'], ts, aktif_mi), kategori_metin.aciklama(k['slug'], ts, aktif_mi) or f'{k["ad"]} turları: programlar, güzergâhlar ve bilgi / rezervasyon talebi. Fas Tur.','../../', f'turlar/{k["slug"]}/',
             (fas_sahne(V, ts, '../../', k) if g is None else sayfa_ust(f'{k["ad"]}', k.get('aciklama') or f'{k["ad"]} kategorisindeki turlar.', [('Turlar', '../'), (k['ad'], None)], '../../', KAT_ARKA.get(k['slug'], '')) + g) + kategori_metin.govde(k['slug'], ts, aktif_mi, '../../'), sayfa='turlar',
-            ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi) + kat_ld(S, k, ts, ASIL), noindex=k['slug'] in gizli_kat(V)))
+            ek_head=kategori_metin.yapisal(k['slug'], ts, aktif_mi) + kat_ld(S, k, ts, ASIL), noindex=not ts or k['slug'] in gizli_kat(V)))   # turu olmayan kategori Google'a kapalı; tur eklenince kendiliğinden açılır (28.12.2026)
 
     # ihtiyaca göre sayfalar (25.12.2026): /turlar/<slug>/; kategori adresiyle çakışmasın
     for slug in ihtiyac.SAYFALAR:
@@ -787,8 +830,9 @@ def main():
         yaz(f'turlar/{slug}/index.html', kabuk(V, b, a, '../../', f'turlar/{slug}/', g, sayfa='turlar', ek_head=h, noindex=ni))
 
     # tur detayları
+    EK = baslik_ekleri(V, ASIL)
     for t in V['turlar']:
-        yaz(f'tur/{t["slug"]}/index.html', detay_sayfasi(V, t, kats, '../../', ASIL[t['slug']]))
+        yaz(f'tur/{t["slug"]}/index.html', detay_sayfasi(V, t, kats, '../../', ASIL[t['slug']], EK.get(ASIL[t['slug']])))
 
     # özet (her sayfa yükler)
     sayac = {}
@@ -816,7 +860,7 @@ def main():
     yaz('tur-takvimi/index.html', kabuk(V, 'Tur Takvimi', 'Fas Tur tur takvimi: tüm kalkışlar tarih sırasıyla; gidiş, dönüş, süre, fiyat ve durum.', '../', 'tur-takvimi/',
         sayfa_ust('Tur Takvimi', 'Tüm kalkışlar tarih sırasıyla. Bir tura tıklayın, programı inceleyin; yer durumu için bize ulaşın.', [('Tur takvimi', None)], '../', 'hero-fas.jpg') + TAKVIM_HTML.replace('<tr><td colspan="7" class="tk-bos">Takvim yükleniyor…</td></tr>', takvim_govde(V, '../')),
         sayfa='takvim', ek_script='<script defer src="../assets/js/takvim.js"></script>\n'))
-    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V)] + ihtiyac.adresler(BUGUN) + [f'tur/{s}/' for s in dict.fromkeys(ASIL[t['slug']] for t in V['turlar'])] \
+    adresler = ['', 'turlar/', 'tur-takvimi/', 'tur-bul/'] + (['umre-rehberi/'] if not gizli_kat(V) else []) + [f'turlar/{k["slug"]}/' for k in gorunur_kat(V) if kat_turlari(V, k['slug'])] + ihtiyac.adresler(BUGUN) + [f'tur/{s}/' for s in dict.fromkeys(ASIL[t['slug']] for t in V['turlar'])] \
         + V.get('sabitSayfalar', []) + [f'haberler/{h["slug"]}/' for h in V.get('haberler', [])]
     YZF = V.get('yzFilm') or {}
     if YZF.get('yayinda') and YZF.get('indeksle'):   # Hill ve Aşçı Oğuz sayfaları Google'a açık (Hilal Hanım 28.11.2026)
