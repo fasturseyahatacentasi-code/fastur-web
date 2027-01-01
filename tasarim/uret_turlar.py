@@ -641,6 +641,10 @@ def asil_sayfalar(V):
     for ts in gruplar.values():
         aktifler = sorted((x for x in ts if aktif_mi(x)), key=lambda x: (x.get('baslangic') or '', x['id']))
         secilen = aktifler[0] if aktifler else max(ts, key=lambda x: (x.get('baslangic') or '', x['id']))
+        if not aktifler:   # 01.01.2027: programı değişmiş biten tarih, aynı turun güncel tarihine bağlanır
+            guncel = [x for x in V['turlar'] if aktif_mi(x) and (x['ad'], x.get('guzergah'), x['kategori']) == (secilen['ad'], secilen.get('guzergah'), secilen['kategori'])]
+            if guncel:
+                secilen = min(guncel, key=lambda x: (x.get('baslangic') or '', x['id']))
         for x in ts:
             asil[x['slug']] = secilen['slug']
     return asil
